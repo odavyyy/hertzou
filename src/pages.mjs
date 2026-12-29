@@ -40,7 +40,7 @@ export const pages = {
   },
   ghosting: {
     desc: 'Teste de ghosting online: veja se o monitor deixa rastro em movimento e aprenda a diferenciar ghosting de overdrive forte demais.',
-    title: 'Teste de ghosting', short: 'Ghosting', tag: 'Rastro em movimento', script: 'ghosting',
+    title: 'Teste de ghosting do monitor', short: 'Ghosting', tag: 'Rastro em movimento', script: 'ghosting',
     h1: 'Teste o ghosting do seu monitor', lead: 'Siga o alvo com os olhos e repare na borda de trás dele.',
     body: `<section class="stage flush"><canvas id="lanes" class="lanes" role="img" aria-label="Alvos se movendo em três taxas de quadros diferentes"></canvas></section>
 <div class="tools">${laneTools(960)}${select('sprite', 'Alvo', [['alvo', 'Alvo', true], ['texto', 'Texto'], ['blocos', 'Blocos']])}<button id="pause">Pausar</button><button id="full">Tela cheia</button></div>
@@ -49,7 +49,7 @@ export const pages = {
   },
   'comparar-fps': {
     desc: 'Compare 30, 60, 120 FPS e o máximo da sua tela lado a lado e veja a diferença que mais quadros por segundo fazem.',
-    title: 'Comparar 30, 60, 120 e 144 FPS', short: 'Comparar FPS', tag: '30, 60, 120 e o máximo', script: 'ghosting',
+    title: 'Teste de FPS: compare 30, 60, 120 e 144', short: 'Comparar FPS', tag: '30, 60, 120 e o máximo', script: 'ghosting',
     h1: 'Compare as taxas de quadros lado a lado', lead: 'Todos os alvos andam na mesma velocidade. Só muda quantas vezes por segundo cada um é desenhado.',
     body: `<section class="stage flush"><canvas id="lanes" class="lanes" role="img" aria-label="Alvos se movendo a 30, 60, 120 quadros por segundo e na taxa máxima da tela"></canvas></section>
 <div class="tools">${laneTools(960)}<button id="pause">Pausar</button><button id="full">Tela cheia</button></div>
@@ -76,7 +76,7 @@ export const pages = {
   },
   'cores-e-preto': {
     desc: 'Teste de cores do monitor: confira níveis de preto, de branco e o degradê para ajustar brilho e contraste.',
-    title: 'Teste de preto, branco e degradê', short: 'Preto, branco e degradê', tag: 'Detalhe no escuro e no claro',
+    title: 'Teste de cores do monitor: preto, branco e degradê', short: 'Preto, branco e degradê', tag: 'Detalhe no escuro e no claro',
     h1: 'Confira os tons escuros, claros e o degradê', lead: 'Um monitor bem ajustado separa todos os blocos do fundo e mostra o degradê sem listras.',
     body: `<div class="tools" role="group" aria-label="Escolha o teste"><button data-view="preto" aria-pressed="true">Preto</button><button data-view="branco" aria-pressed="false">Branco</button><button data-view="degrade" aria-pressed="false">Degradê</button><button id="full">Tela cheia</button></div>
 <section class="stage flush neutral"><div id="tones" class="tones" role="img" aria-label="Blocos de teste"></div></section>`,
@@ -85,15 +85,15 @@ export const pages = {
   'hz-do-mouse': {
     desc: 'Teste de polling rate do mouse online: descubra se seu mouse roda a 125, 500, 1000 Hz ou mais direto no navegador.',
     title: 'Teste de polling rate do mouse', short: 'Hz do mouse', tag: 'Polling rate',
-    h1: 'Teste o polling rate do seu mouse', lead: 'Faça círculos rápidos dentro da área por alguns segundos.',
-    body: `<section id="area" class="stage center pad"><p class="big"><span id="hz">--</span> <small>Hz</small></p>${status('Mexa o mouse rápido aqui dentro.')}<canvas id="plot" class="plot" aria-hidden="true"></canvas></section>
+    h1: 'Teste o polling rate do seu mouse', lead: 'Mexa o mouse rápido por alguns segundos, em qualquer lugar da página.',
+    body: `<section id="area" class="stage center pad"><p class="big"><span id="hz">--</span> <small>Hz</small></p>${status('Mexa o mouse rápido.')}<canvas id="plot" class="plot" aria-hidden="true"></canvas>
 <dl class="facts">${out('typical', 'Resultado')}${out('ms', 'Intervalo')}${out('peak', 'Pico')}${out('stability', 'Estabilidade')}</dl>
-<div class="tools"><button id="again">Zerar</button></div><p id="support" class="note" hidden>Este navegador entrega o movimento no ritmo da tela, então o número pode ficar perto do Hz do monitor. Use Chrome ou Edge no computador.</p>`,
-    help: `<p>As taxas comuns são 125, 500 e 1000 Hz. Mouses novos chegam a 4000 e 8000 Hz.</p><ul><li>Mexa rápido. O mouse só manda sinal quando sai do lugar, então movimento lento derruba o número.</li><li>Acima de 1000 Hz, o navegador e o processador podem segurar a leitura. Um valor menor não prova defeito.</li><li>Deu 125 Hz em mouse gamer? Procure Polling Rate ou Taxa de Relatório no programa do fabricante e ligue o mouse direto na placa-mãe.</li></ul>`,
+<div class="actions"><button id="grab" class="btn">Prender o cursor</button><button id="full">Tela cheia</button><button id="again">Zerar</button></div></section><p id="support" class="note" hidden>Este navegador entrega o movimento no ritmo da tela, então o número pode ficar perto do Hz do monitor. Use Chrome ou Edge no computador.</p>`,
+    help: `<p>As taxas comuns são 125, 500 e 1000 Hz. Mouses novos chegam a 4000 e 8000 Hz.</p><ul><li>O teste conta o movimento na página inteira. Com Prender o cursor, ele some e você pode mexer sem limite. Esc solta.</li><li>Mexa rápido. O mouse só manda sinal quando sai do lugar, então movimento lento derruba o número.</li><li>Acima de 1000 Hz, o navegador e o processador podem segurar a leitura. Um valor menor não prova defeito.</li><li>Deu 125 Hz em mouse gamer? Procure Polling Rate ou Taxa de Relatório no programa do fabricante e ligue o mouse direto na placa-mãe.</li></ul>`,
   },
   'botoes-do-mouse': {
     desc: 'Teste de mouse online: confira todos os botões, o scroll e descubra se o mouse está com defeito de clique duplo.',
-    title: 'Teste de botões do mouse e clique duplo', short: 'Botões e scroll', tag: 'Acha clique duplo com defeito',
+    title: 'Teste de mouse: botões, scroll e clique duplo', short: 'Botões e scroll', tag: 'Acha clique duplo com defeito',
     h1: 'Teste os botões, o scroll e o clique duplo', lead: 'Clique em todos os botões dentro da área e gire a roda nos dois sentidos.',
     body: `<section id="area" class="stage mousearea" tabindex="0" aria-label="Área de teste do mouse"><svg viewBox="0 0 220 320" class="mouse" aria-hidden="true"><path class="shell" d="M20 110a90 90 0 0 1 180 0v110a90 90 0 0 1-180 0z"/><path data-b="0" d="M20 130v-20a90 90 0 0 1 82-89.600V130z"/><path data-b="2" d="M200 130v-20a90 90 0 0 0-82-89.600V130z"/><rect data-b="1" x="98" y="52" width="24" height="54" rx="12"/><rect data-b="4" x="10" y="146" width="16" height="34" rx="6"/><rect data-b="3" x="10" y="186" width="16" height="34" rx="6"/></svg>
 <dl class="counts">${out('b0', 'Esquerdo', 0)}${out('b2', 'Direito', 0)}${out('b1', 'Meio', 0)}${out('b3', 'Lateral: voltar', 0)}${out('b4', 'Lateral: avançar', 0)}${out('up', 'Scroll para cima', 0)}${out('down', 'Scroll para baixo', 0)}</dl></section>
@@ -120,7 +120,7 @@ ${status('Nenhum clique duplo suspeito.')}<div class="tools"><button id="again">
   },
   teclado: {
     desc: 'Teste de teclado online ABNT2 e ANSI: veja se todas as teclas funcionam e quantas ele aceita juntas no teste de anti-ghosting.',
-    title: 'Teste de teclado e anti-ghosting', short: 'Teclas e anti-ghosting', tag: 'Todas as teclas, ABNT2 ou ANSI',
+    title: 'Teste de teclado ABNT2 e anti-ghosting', short: 'Teclas e anti-ghosting', tag: 'Todas as teclas, ABNT2 ou ANSI',
     h1: 'Teste seu teclado', lead: 'Aperte todas as teclas. Cada tecla que funciona fica marcada. Segure várias juntas para testar o anti-ghosting.',
     body: `<section class="stage kbwrap"><div id="kb" class="kb" role="img" aria-label="Desenho do teclado"></div></section>
 <dl class="facts">${out('now', 'Seguradas agora', 0)}${out('max', 'Máximo juntas', 0)}${out('done', 'Testadas')}${out('last', 'Última tecla')}</dl>
@@ -155,7 +155,7 @@ ${status('Nenhum clique duplo suspeito.')}<div class="tools"><button id="again">
   },
   controle: {
     desc: 'Teste de controle online: veja botões, gatilhos, vibração e drift do analógico em controles de Xbox, PlayStation e outros.',
-    title: 'Teste de controle e drift', short: 'Botões, analógicos e drift', tag: 'Xbox, PlayStation e outros',
+    title: 'Teste de controle e drift do analógico', short: 'Botões, analógicos e drift', tag: 'Xbox, PlayStation e outros',
     h1: 'Teste o controle e descubra se tem drift', lead: 'Conecte por cabo ou Bluetooth e aperte qualquer botão para ele aparecer.',
     body: `<section class="stage"><p id="status" class="status" aria-live="polite">Esperando um controle. Aperte qualquer botão nele.</p><div id="pad" hidden><div class="sticks"><figure><canvas id="s0" width="200" height="200" role="img" aria-label="Analógico esquerdo"></canvas><figcaption>Esquerdo <span id="v0"></span></figcaption></figure><figure><canvas id="s1" width="200" height="200" role="img" aria-label="Analógico direito"></canvas><figcaption>Direito <span id="v1"></span></figcaption></figure></div><ul id="btns" class="btns"></ul></div></section>
 <div class="tools"><button id="drift">Medir drift</button><button id="vib">Testar vibração</button></div><p id="verdict" class="status" aria-live="polite"></p>`,
@@ -188,7 +188,7 @@ ${status('Nenhum clique duplo suspeito.')}<div class="tools"><button id="again">
   },
   relatorio: {
     desc: 'Monte o relatório do seu setup gamer: PC, monitor, periféricos e resultados dos testes em uma imagem para compartilhar.',
-    title: 'Relatório do setup', short: 'Relatório', tag: '', h1: 'Relatório do seu setup',
+    title: 'Ver configuração do PC e do setup gamer', short: 'Relatório', tag: '', h1: 'Relatório do seu setup',
     lead: 'O que dá para descobrir já vem preenchido. Complete o resto, corrija o que quiser e salve a imagem.',
     body: `<section class="stage import"><div><h2>Puxar o PC completo no Windows</h2><p>O navegador não vê o modelo do processador nem o do monitor. Um arquivo do próprio Windows mostra os dois:</p><ol><li>Aperte Windows + R, digite <kbd>dxdiag</kbd> e dê Enter.</li><li>Clique em Salvar Todas as Informações e guarde o arquivo.</li><li>Escolha o arquivo aqui.</li></ol><p>Ele é lido aqui mesmo. O nome do seu PC e os números de identificação são ignorados.</p></div><div><label class="btn" for="dx">Escolher arquivo do dxdiag</label><input id="dx" type="file" accept=".txt,text/plain" class="vh">${status('')}</div></section>
 <form id="form" class="spec" autocomplete="off"></form>

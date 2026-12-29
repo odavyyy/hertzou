@@ -17,13 +17,16 @@
 </head>
 <body data-page="404">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="top"><a class="logo" href="/hertzou/" aria-label="Hertzou, início"><svg viewBox="0 0 44 34" aria-hidden="true"><path d="M2 28V6H16V28H27V6H35V28H42V6"/></svg><span>hertzou</span></a>
-<nav class="main" aria-label="Principal"><a href="/hertzou/hz-do-monitor/">Monitor</a><a href="/hertzou/hz-do-mouse/">Mouse</a><a href="/hertzou/teclado/">Teclado</a><a href="/hertzou/microfone/">Áudio</a><a href="/hertzou/controle/">Controle</a><a href="/hertzou/reacao/">Reflexo</a><a class="report" href="/hertzou/relatorio/">Relatório</a></nav></header>
-
+<div class="shell">
+<header class="side" id="side"><div class="head"><a class="logo" href="/hertzou/" aria-label="Hertzou, início"><svg viewBox="0 0 44 34" aria-hidden="true"><path d="M2 28V6H16V28H27V6H35V28H42V6"/></svg><span>hertzou</span></a><button id="menu" aria-expanded="false" aria-controls="tests">Todos os testes</button></div>
+<nav id="tests" aria-label="Testes"><div><a href="/hertzou/">Início</a><a href="/hertzou/relatorio/">Relatório do setup</a></div><div role="group" aria-label="Monitor"><p>Monitor</p><a href="/hertzou/hz-do-monitor/">Hz do monitor</a><a href="/hertzou/ghosting/">Ghosting</a><a href="/hertzou/comparar-fps/">Comparar FPS</a><a href="/hertzou/quadros-pulados/">Quadros pulados</a><a href="/hertzou/pixel-morto/">Pixel morto</a><a href="/hertzou/cores-e-preto/">Preto, branco e degradê</a></div><div role="group" aria-label="Mouse"><p>Mouse</p><a href="/hertzou/hz-do-mouse/">Hz do mouse</a><a href="/hertzou/botoes-do-mouse/">Botões e scroll</a><a href="/hertzou/cliques-por-segundo/">Cliques por segundo</a><a href="/hertzou/dpi-do-mouse/">DPI aproximado</a></div><div role="group" aria-label="Teclado"><p>Teclado</p><a href="/hertzou/teclado/">Teclas e anti-ghosting</a><a href="/hertzou/hz-do-teclado/">Hz do teclado</a></div><div role="group" aria-label="Áudio"><p>Áudio</p><a href="/hertzou/microfone/">Microfone</a><a href="/hertzou/fone/">Fone, grave e agudo</a></div><div role="group" aria-label="Controle"><p>Controle</p><a href="/hertzou/controle/">Botões, analógicos e drift</a></div><div role="group" aria-label="Reflexo"><p>Reflexo</p><a href="/hertzou/reacao/">Tempo de reação</a><a href="/hertzou/mira/">Treino de mira</a><a href="/hertzou/input-lag/">Input lag</a></div></nav></header>
+<div class="page">
 <main id="conteudo">
 <div class="intro"><h1>Essa página não existe</h1><p>O endereço pode ter mudado. Todos os testes estão na página inicial.</p><p><a class="btn" href="/hertzou/">Ver os testes</a></p></div>
 </main>
 <footer><p>Os testes rodam no seu navegador. O Hertzou não tem cadastro e não envia seus dados nem o áudio do microfone.</p><p><a href="https://github.com/odavyyy/hertzou">Código no GitHub</a></p></footer>
+</div></div>
+<script type="module" src="/hertzou/js/menu.js"></script>
 
 </body>
 </html>

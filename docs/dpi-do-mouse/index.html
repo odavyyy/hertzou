@@ -17,9 +17,10 @@
 </head>
 <body data-page="dpi-do-mouse">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="top"><a class="logo" href="../" aria-label="Hertzou, início"><svg viewBox="0 0 44 34" aria-hidden="true"><path d="M2 28V6H16V28H27V6H35V28H42V6"/></svg><span>hertzou</span></a>
-<nav class="main" aria-label="Principal"><a href="../hz-do-monitor/">Monitor</a><a href="../hz-do-mouse/" aria-current="true">Mouse</a><a href="../teclado/">Teclado</a><a href="../microfone/">Áudio</a><a href="../controle/">Controle</a><a href="../reacao/">Reflexo</a><a class="report" href="../relatorio/">Relatório</a></nav></header>
-<nav class="sub" aria-label="Testes de mouse"><a href="../hz-do-mouse/">Hz do mouse</a><a href="../botoes-do-mouse/">Botões e scroll</a><a href="../cliques-por-segundo/">Cliques por segundo</a><a href="../dpi-do-mouse/" aria-current="page">DPI aproximado</a></nav>
+<div class="shell">
+<header class="side" id="side"><div class="head"><a class="logo" href="../" aria-label="Hertzou, início"><svg viewBox="0 0 44 34" aria-hidden="true"><path d="M2 28V6H16V28H27V6H35V28H42V6"/></svg><span>hertzou</span></a><button id="menu" aria-expanded="false" aria-controls="tests">Todos os testes</button></div>
+<nav id="tests" aria-label="Testes"><div><a href="../">Início</a><a href="../relatorio/">Relatório do setup</a></div><div role="group" aria-label="Monitor"><p>Monitor</p><a href="../hz-do-monitor/">Hz do monitor</a><a href="../ghosting/">Ghosting</a><a href="../comparar-fps/">Comparar FPS</a><a href="../quadros-pulados/">Quadros pulados</a><a href="../pixel-morto/">Pixel morto</a><a href="../cores-e-preto/">Preto, branco e degradê</a></div><div role="group" aria-label="Mouse"><p>Mouse</p><a href="../hz-do-mouse/">Hz do mouse</a><a href="../botoes-do-mouse/">Botões e scroll</a><a href="../cliques-por-segundo/">Cliques por segundo</a><a href="../dpi-do-mouse/" aria-current="page">DPI aproximado</a></div><div role="group" aria-label="Teclado"><p>Teclado</p><a href="../teclado/">Teclas e anti-ghosting</a><a href="../hz-do-teclado/">Hz do teclado</a></div><div role="group" aria-label="Áudio"><p>Áudio</p><a href="../microfone/">Microfone</a><a href="../fone/">Fone, grave e agudo</a></div><div role="group" aria-label="Controle"><p>Controle</p><a href="../controle/">Botões, analógicos e drift</a></div><div role="group" aria-label="Reflexo"><p>Reflexo</p><a href="../reacao/">Tempo de reação</a><a href="../mira/">Treino de mira</a><a href="../input-lag/">Input lag</a></div></nav></header>
+<div class="page">
 <main id="conteudo">
 <div class="intro"><h1>Descubra o DPI aproximado do mouse</h1><p>Você move o mouse uma distância conhecida e o teste conta quantos passos ele mandou.</p></div>
 <div class="tools"><label for="cm">Distância em cm<input id="cm" type="number" min="2" max="50" step="0.5" value="10" aria-describedby="cmerr"></label></div><p id="cmerr" class="error" aria-live="polite"></p>
@@ -27,9 +28,12 @@
 <dl class="facts"><div><dt>Passos contados</dt><dd id="counts">--</dd></div><div><dt>Média das medições</dt><dd id="avg">--</dd></div></dl><p id="support" class="note" hidden></p>
 <noscript><p class="note">Este teste precisa de JavaScript ligado.</p></noscript>
 <section class="help"><h2>Como ler o resultado</h2><ol><li>Encoste o mouse no começo da marca e clique em Começar medição. O cursor some.</li><li>Leve o mouse em linha reta até o fim da marca.</li><li>Clique para terminar. Repita três vezes e use a média.</li></ol><p>A diferença entre o DPI real e o anunciado costuma ficar perto de 5%, e o erro da sua mão soma nisso.</p></section>
-<nav class="next" aria-label="Continuar"><a href="../teclado/">Próximo: Teclas e anti-ghosting</a></nav>
+<section class="faq"><h2>Perguntas comuns</h2><h3>Como saber o DPI do mouse sem programa?</h3><p>Meça uma distância com régua, mova o mouse por ela neste teste e veja quantos passos ele contou por polegada.</p><h3>O que é DPI?</h3><p>É quantos passos o mouse conta em cada polegada de movimento. Mais DPI deixa o cursor mais rápido, não mais preciso.</p></section>
+<nav class="next" aria-label="Continuar"><a href="../cliques-por-segundo/"><small>Anterior</small>Cliques por segundo</a><a class="fwd" href="../teclado/"><small>Próximo</small>Teclas e anti-ghosting</a></nav>
 </main>
 <footer><p>Os testes rodam no seu navegador. O Hertzou não tem cadastro e não envia seus dados nem o áudio do microfone.</p><p><a href="https://github.com/odavyyy/hertzou">Código no GitHub</a></p></footer>
+</div></div>
+<script type="module" src="../js/menu.js"></script>
 <script type="module" src="../js/pages/dpi-do-mouse.js"></script>
 </body>
 </html>

@@ -1,14 +1,14 @@
 import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { groups, pages, home, notFound } from './src/pages.mjs';
+import { faq } from './src/faq.mjs';
 
 const OUT = 'docs', URL_BASE = 'https://odavyyy.github.io/hertzou/';
 const WAVE = 'M2 28V6H16V28H27V6H35V28H42V6';
 const logo = `<svg viewBox="0 0 44 34" aria-hidden="true"><path d="${WAVE}"/></svg><span>hertzou</span>`;
 
 const layout = ({ slug, title, desc, body, script, root }) => {
-  const group = groups.find((g) => g.pages.includes(slug));
-  const nav = groups.map((g) => `<a href="${root}${g.pages[0]}/"${g === group ? ' aria-current="true"' : ''}>${g.name}</a>`).join('');
-  const sub = group?.pages.length > 1 ? `<nav class="sub" aria-label="Testes de ${g(group)}">${group.pages.map((p) => `<a href="${root}${p}/"${p === slug ? ' aria-current="page"' : ''}>${pages[p].short}</a>`).join('')}</nav>` : '';
+  const link = (p, text) => `<a href="${root + (p ? p + '/' : '') || './'}"${p === slug ? ' aria-current="page"' : ''}>${text}</a>`;
+  const nav = `<div>${link('', 'Início')}${link('relatorio', 'Relatório do setup')}</div>${groups.map((g) => `<div role="group" aria-label="${g.name}"><p>${g.name}</p>${g.pages.map((p) => link(p, pages[p].short)).join('')}</div>`).join('')}`;
   return `<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -28,28 +28,31 @@ ${slug === '404' ? '' : `<script type="application/ld+json">${JSON.stringify(slu
 </head>
 <body data-page="${slug}">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="top"><a class="logo" href="${root}" aria-label="Hertzou, início">${logo}</a>
-<nav class="main" aria-label="Principal">${nav}<a class="report" href="${root}relatorio/"${slug === 'relatorio' ? ' aria-current="page"' : ''}>Relatório</a></nav></header>
-${sub}
+<div class="shell">
+<header class="side" id="side"><div class="head"><a class="logo" href="${root || './'}" aria-label="Hertzou, início">${logo}</a><button id="menu" aria-expanded="false" aria-controls="tests">Todos os testes</button></div>
+<nav id="tests" aria-label="Testes">${nav}</nav></header>
+<div class="page">
 <main id="conteudo">
 ${body}
 </main>
 <footer><p>Os testes rodam no seu navegador. O Hertzou não tem cadastro e não envia seus dados nem o áudio do microfone.</p><p><a href="https://github.com/odavyyy/hertzou">Código no GitHub</a></p></footer>
+</div></div>
+<script type="module" src="${root}js/menu.js"></script>
 ${script ? `<script type="module" src="${root}js/pages/${script}.js"></script>` : ''}
 </body>
 </html>
 `;
 };
-const g = (x) => x.name.toLowerCase();
 
 const testBody = (slug, p) => {
   const all = groups.flatMap((x) => x.pages);
-  const next = all[all.indexOf(slug) + 1];
+  const at = all.indexOf(slug), next = all[at + 1], prev = all[at - 1];
   return `<div class="intro"><h1>${p.h1}</h1><p>${p.lead}</p></div>
 ${p.body}
 <noscript><p class="note">Este teste precisa de JavaScript ligado.</p></noscript>
 ${p.help ? `<section class="help"><h2>Como ler o resultado</h2>${p.help}</section>` : ''}
-${slug === 'relatorio' ? '' : `<nav class="next" aria-label="Continuar"><a href="../${next ?? 'relatorio'}/">Próximo: ${next ? pages[next].short : 'relatório do setup'}</a></nav>`}`;
+<section class="faq"><h2>Perguntas comuns</h2>${faq[slug].map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join('')}</section>
+${slug === 'relatorio' ? '' : `<nav class="next" aria-label="Continuar">${prev ? `<a href="../${prev}/"><small>Anterior</small>${pages[prev].short}</a>` : ''}<a class="fwd" href="../${next ?? 'relatorio'}/"><small>Próximo</small>${next ? pages[next].short : 'Relatório do setup'}</a></nav>`}`;
 };
 
 rmSync(OUT, { recursive: true, force: true });

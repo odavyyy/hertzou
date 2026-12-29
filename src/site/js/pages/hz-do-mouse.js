@@ -1,4 +1,4 @@
-import { $, num, say, saveResult, fit } from '../lib/ui.js';
+import { $, num, say, saveResult, fit, fullscreen } from '../lib/ui.js';
 import { PollingMeter, nearestPolling } from '../lib/calc.js';
 
 const area = $('area'), meter = new PollingMeter();
@@ -6,7 +6,8 @@ const area = $('area'), meter = new PollingMeter();
 const raw = 'onpointerrawupdate' in window;
 let dirty = false, now = 0;
 if (!raw) $('support').hidden = false;
-area.addEventListener(raw ? 'pointerrawupdate' : 'pointermove', (e) => {
+// Escuta a página inteira: sair da área não interrompe a medida.
+addEventListener(raw ? 'pointerrawupdate' : 'pointermove', (e) => {
   if (e.pointerType !== 'mouse') { if (e.pointerType === 'touch') now = -1; dirty = true; return; }
   const list = e.getCoalescedEvents?.() ?? [];
   for (const p of list.length ? list : [e]) { const v = meter.add(p.timeStamp); if (v) { now = v; dirty = true; } }
@@ -38,6 +39,17 @@ function render() {
 $('again').addEventListener('click', () => {
   meter.reset(); now = 0; $('hz').textContent = '--';
   ['typical', 'ms', 'peak', 'stability'].forEach((k) => { $(k).textContent = '--'; });
-  say('Mexa o mouse rápido aqui dentro.'); draw();
+  say('Mexa o mouse rápido.'); draw();
 });
+if (!area.requestPointerLock) $('grab').hidden = true;
+$('grab').addEventListener('click', async () => {
+  $('grab').blur();
+  try { await area.requestPointerLock({ unadjustedMovement: true }); }
+  catch { try { await area.requestPointerLock(); } catch { say('O navegador não prendeu o cursor. Espere um segundo e tente de novo.', 'warn'); } }
+});
+document.addEventListener('pointerlockchange', () => {
+  const on = document.pointerLockElement === area;
+  area.classList.toggle('locked', on); $('grab').textContent = on ? 'Aperte Esc para soltar' : 'Prender o cursor';
+});
+fullscreen(area, $('full'));
 render();
