@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste de fone e caixa de som | Hertzou</title>
+<meta name="description" content="Comece com o volume do sistema baixo e aumente aos poucos.">
+<meta name="theme-color" content="#0C2C33">
+<meta property="og:title" content="Teste de fone e caixa de som | Hertzou"><meta property="og:description" content="Comece com o volume do sistema baixo e aumente aos poucos.">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:image" content="https://odavyyy.github.io/hertzou/capa.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://odavyyy.github.io/hertzou/fone/">
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body data-page="fone">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top"><a class="logo" href="../" aria-label="Hertzou, início"><svg viewBox="0 0 44 34" aria-hidden="true"><path d="M2 28V6H16V28H27V6H35V28H42V6"/></svg><span>hertzou</span></a>
+<nav class="main" aria-label="Principal"><a href="../hz-do-monitor/">Monitor</a><a href="../hz-do-mouse/">Mouse</a><a href="../teclado/">Teclado</a><a href="../microfone/" aria-current="true">Áudio</a><a href="../controle/">Controle</a><a href="../reacao/">Reflexo</a><a class="report" href="../relatorio/">Relatório</a></nav></header>
+<nav class="sub" aria-label="Testes de áudio"><a href="../microfone/">Microfone</a><a href="../fone/" aria-current="page">Fone, grave e agudo</a></nav>
+<main id="conteudo">
+<div class="intro"><h1>Teste os lados, o grave e o agudo do fone</h1><p>Comece com o volume do sistema baixo e aumente aos poucos.</p></div>
+<section class="stage"><h2>Lados</h2><div class="sides"><button data-pan="-1">Esquerdo</button><button data-pan="0">Os dois</button><button data-pan="1">Direito</button></div>
+<h2>Frequência</h2><p class="big mid"><span id="hz">440</span> <small>Hz</small></p><label class="range" for="freq">Mais grave ou mais agudo<input id="freq" type="range" min="0" max="1000" value="447"></label><label class="range" for="vol">Volume do teste<input id="vol" type="range" min="0" max="100" value="20"></label>
+<div class="actions"><button id="tone" class="btn">Tocar som</button><button id="sweep">Varrer do grave ao agudo</button></div><p id="status" class="status" aria-live="polite">Parado.</p></section>
+<noscript><p class="note">Este teste precisa de JavaScript ligado.</p></noscript>
+<section class="help"><h2>Como ler o resultado</h2><ul><li><strong>Lado trocado ou mudo:</strong> confira se o fone não está virado, o conector até o fim e o balanço nas configurações de som.</li><li><strong>Grave:</strong> fones gamer costumam tocar bem a partir de 30 ou 40 Hz. Zumbido ou chiado no grave indica peça solta.</li><li><strong>Agudo:</strong> adultos costumam ouvir até uns 15.000 a 17.000 Hz. Não ouvir acima disso é normal. Não aumente o volume para tentar.</li></ul></section>
+<nav class="next" aria-label="Continuar"><a href="../controle/">Próximo: Botões, analógicos e drift</a></nav>
+</main>
+<footer><p>Os testes rodam no seu navegador. O Hertzou não tem cadastro e não envia seus dados nem o áudio do microfone.</p><p><a href="https://github.com/odavyyy/hertzou">Código no GitHub</a></p></footer>
+<script type="module" src="../js/pages/fone.js"></script>
+</body>
+</html>

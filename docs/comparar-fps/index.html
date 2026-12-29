@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparar 30, 60, 120 e 144 FPS | Hertzou</title>
+<meta name="description" content="Todos os alvos andam na mesma velocidade. Só muda quantas vezes por segundo cada um é desenhado.">
+<meta name="theme-color" content="#0C2C33">
+<meta property="og:title" content="Comparar 30, 60, 120 e 144 FPS | Hertzou"><meta property="og:description" content="Todos os alvos andam na mesma velocidade. Só muda quantas vezes por segundo cada um é desenhado.">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:image" content="https://odavyyy.github.io/hertzou/capa.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://odavyyy.github.io/hertzou/comparar-fps/">
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body data-page="comparar-fps">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top"><a class="logo" href="../" aria-label="Hertzou, início"><svg viewBox="0 0 44 34" aria-hidden="true"><path d="M2 28V6H16V28H27V6H35V28H42V6"/></svg><span>hertzou</span></a>
+<nav class="main" aria-label="Principal"><a href="../hz-do-monitor/" aria-current="true">Monitor</a><a href="../hz-do-mouse/">Mouse</a><a href="../teclado/">Teclado</a><a href="../microfone/">Áudio</a><a href="../controle/">Controle</a><a href="../reacao/">Reflexo</a><a class="report" href="../relatorio/">Relatório</a></nav></header>
+<nav class="sub" aria-label="Testes de monitor"><a href="../hz-do-monitor/">Hz do monitor</a><a href="../ghosting/">Ghosting</a><a href="../comparar-fps/" aria-current="page">Comparar FPS</a><a href="../quadros-pulados/">Quadros pulados</a><a href="../pixel-morto/">Pixel morto</a><a href="../cores-e-preto/">Preto, branco e degradê</a></nav>
+<main id="conteudo">
+<div class="intro"><h1>Compare as taxas de quadros lado a lado</h1><p>Todos os alvos andam na mesma velocidade. Só muda quantas vezes por segundo cada um é desenhado.</p></div>
+<section class="stage flush"><canvas id="lanes" class="lanes" role="img" aria-label="Alvos se movendo a 30, 60, 120 quadros por segundo e na taxa máxima da tela"></canvas></section>
+<div class="tools"><label for="speed">Velocidade<select id="speed"><option value="480">480 px/s</option><option value="960" selected>960 px/s</option><option value="1440">1440 px/s</option><option value="1920">1920 px/s</option><option value="2880">2880 px/s</option></select></label><label for="bg">Fundo<select id="bg"><option value="#808080" selected>Cinza</option><option value="#000000">Preto</option><option value="#ffffff">Branco</option><option value="#303030">Cinza escuro</option></select></label><button id="pause">Pausar</button><button id="full">Tela cheia</button></div>
+<dl class="facts"><div><dt>Máximo da sua tela</dt><dd id="real">--</dd></div><div><dt>Salto por quadro</dt><dd id="ppf">--</dd></div></dl>
+<noscript><p class="note">Este teste precisa de JavaScript ligado.</p></noscript>
+<section class="help"><h2>Como ler o resultado</h2><p>Sua tela não mostra mais quadros do que a taxa dela. Quando a taxa da faixa não divide certinho a taxa do monitor, como 60 em 144, os quadros ficam com durações diferentes e aparece uma leve tremida. Em jogos sem G-Sync ou FreeSync acontece o mesmo.</p></section>
+<nav class="next" aria-label="Continuar"><a href="../quadros-pulados/">Próximo: Quadros pulados</a></nav>
+</main>
+<footer><p>Os testes rodam no seu navegador. O Hertzou não tem cadastro e não envia seus dados nem o áudio do microfone.</p><p><a href="https://github.com/odavyyy/hertzou">Código no GitHub</a></p></footer>
+<script type="module" src="../js/pages/ghosting.js"></script>
+</body>
+</html>

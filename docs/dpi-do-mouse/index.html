@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste de DPI do mouse | Hertzou</title>
+<meta name="description" content="Você move o mouse uma distância conhecida e o teste conta quantos passos ele mandou.">
+<meta name="theme-color" content="#0C2C33">
+<meta property="og:title" content="Teste de DPI do mouse | Hertzou"><meta property="og:description" content="Você move o mouse uma distância conhecida e o teste conta quantos passos ele mandou.">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:image" content="https://odavyyy.github.io/hertzou/capa.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://odavyyy.github.io/hertzou/dpi-do-mouse/">
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body data-page="dpi-do-mouse">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top"><a class="logo" href="../" aria-label="Hertzou, início"><svg viewBox="0 0 44 34" aria-hidden="true"><path d="M2 28V6H16V28H27V6H35V28H42V6"/></svg><span>hertzou</span></a>
+<nav class="main" aria-label="Principal"><a href="../hz-do-monitor/">Monitor</a><a href="../hz-do-mouse/" aria-current="true">Mouse</a><a href="../teclado/">Teclado</a><a href="../microfone/">Áudio</a><a href="../controle/">Controle</a><a href="../reacao/">Reflexo</a><a class="report" href="../relatorio/">Relatório</a></nav></header>
+<nav class="sub" aria-label="Testes de mouse"><a href="../hz-do-mouse/">Hz do mouse</a><a href="../botoes-do-mouse/">Botões e scroll</a><a href="../cliques-por-segundo/">Cliques por segundo</a><a href="../dpi-do-mouse/" aria-current="page">DPI aproximado</a></nav>
+<main id="conteudo">
+<div class="intro"><h1>Descubra o DPI aproximado do mouse</h1><p>Você move o mouse uma distância conhecida e o teste conta quantos passos ele mandou.</p></div>
+<div class="tools"><label for="cm">Distância em cm<input id="cm" type="number" min="2" max="50" step="0.5" value="10" aria-describedby="cmerr"></label></div><p id="cmerr" class="error" aria-live="polite"></p>
+<section class="stage center"><p class="big"><span id="dpi">--</span> <small>DPI</small></p><p id="status" class="status" aria-live="polite">Marque a distância no mousepad com uma régua.</p><button id="start" class="btn">Começar medição</button></section>
+<dl class="facts"><div><dt>Passos contados</dt><dd id="counts">--</dd></div><div><dt>Média das medições</dt><dd id="avg">--</dd></div></dl><p id="support" class="note" hidden></p>
+<noscript><p class="note">Este teste precisa de JavaScript ligado.</p></noscript>
+<section class="help"><h2>Como ler o resultado</h2><ol><li>Encoste o mouse no começo da marca e clique em Começar medição. O cursor some.</li><li>Leve o mouse em linha reta até o fim da marca.</li><li>Clique para terminar. Repita três vezes e use a média.</li></ol><p>A diferença entre o DPI real e o anunciado costuma ficar perto de 5%, e o erro da sua mão soma nisso.</p></section>
+<nav class="next" aria-label="Continuar"><a href="../teclado/">Próximo: Teclas e anti-ghosting</a></nav>
+</main>
+<footer><p>Os testes rodam no seu navegador. O Hertzou não tem cadastro e não envia seus dados nem o áudio do microfone.</p><p><a href="https://github.com/odavyyy/hertzou">Código no GitHub</a></p></footer>
+<script type="module" src="../js/pages/dpi-do-mouse.js"></script>
+</body>
+</html>

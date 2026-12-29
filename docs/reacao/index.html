@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste de tempo de reação | Hertzou</title>
+<meta name="description" content="Quando a área ficar verde, clique o mais rápido que puder. São cinco tentativas.">
+<meta name="theme-color" content="#0C2C33">
+<meta property="og:title" content="Teste de tempo de reação | Hertzou"><meta property="og:description" content="Quando a área ficar verde, clique o mais rápido que puder. São cinco tentativas.">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:image" content="https://odavyyy.github.io/hertzou/capa.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://odavyyy.github.io/hertzou/reacao/">
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body data-page="reacao">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top"><a class="logo" href="../" aria-label="Hertzou, início"><svg viewBox="0 0 44 34" aria-hidden="true"><path d="M2 28V6H16V28H27V6H35V28H42V6"/></svg><span>hertzou</span></a>
+<nav class="main" aria-label="Principal"><a href="../hz-do-monitor/">Monitor</a><a href="../hz-do-mouse/">Mouse</a><a href="../teclado/">Teclado</a><a href="../microfone/">Áudio</a><a href="../controle/">Controle</a><a href="../reacao/" aria-current="true">Reflexo</a><a class="report" href="../relatorio/">Relatório</a></nav></header>
+<nav class="sub" aria-label="Testes de reflexo"><a href="../reacao/" aria-current="page">Tempo de reação</a><a href="../mira/">Treino de mira</a><a href="../input-lag/">Input lag</a></nav>
+<main id="conteudo">
+<div class="intro"><h1>Qual é o seu tempo de reação</h1><p>Quando a área ficar verde, clique o mais rápido que puder. São cinco tentativas.</p></div>
+<button id="area" class="stage center clicker react"><span id="msg" class="big mid">Clique para começar</span><span id="sub">Vale mouse, toque ou espaço</span></button>
+<dl class="facts"><div><dt>Última</dt><dd id="last">--</dd></div><div><dt>Média</dt><dd id="avg">--</dd></div><div><dt>Seu recorde</dt><dd id="best">--</dd></div></dl><ol id="tries" class="tries" aria-label="Tentativas"></ol>
+<noscript><p class="note">Este teste precisa de JavaScript ligado.</p></noscript>
+<section class="help"><h2>Como ler o resultado</h2><p>A média das pessoas neste tipo de teste fica perto de 200 a 270 ms. O número inclui o atraso do mouse e do monitor, então a mesma pessoa vai melhor em uma tela de 240 Hz do que em uma de 60 Hz.</p></section>
+<nav class="next" aria-label="Continuar"><a href="../mira/">Próximo: Treino de mira</a></nav>
+</main>
+<footer><p>Os testes rodam no seu navegador. O Hertzou não tem cadastro e não envia seus dados nem o áudio do microfone.</p><p><a href="https://github.com/odavyyy/hertzou">Código no GitHub</a></p></footer>
+<script type="module" src="../js/pages/reacao.js"></script>
+</body>
+</html>

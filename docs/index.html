@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hertzou: teste monitor, mouse, teclado e áudio</title>
+<meta name="description" content="Teste o hertz do monitor, ghosting, polling rate do mouse, teclado, microfone, fone e controle. Em português, sem cadastro, direto no navegador.">
+<meta name="theme-color" content="#0C2C33">
+<meta property="og:title" content="Hertzou: teste monitor, mouse, teclado e áudio"><meta property="og:description" content="Teste o hertz do monitor, ghosting, polling rate do mouse, teclado, microfone, fone e controle. Em português, sem cadastro, direto no navegador.">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:image" content="https://odavyyy.github.io/hertzou/capa.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://odavyyy.github.io/hertzou/">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-page="">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top"><a class="logo" href="" aria-label="Hertzou, início"><svg viewBox="0 0 44 34" aria-hidden="true"><path d="M2 28V6H16V28H27V6H35V28H42V6"/></svg><span>hertzou</span></a>
+<nav class="main" aria-label="Principal"><a href="hz-do-monitor/">Monitor</a><a href="hz-do-mouse/">Mouse</a><a href="teclado/">Teclado</a><a href="microfone/">Áudio</a><a href="controle/">Controle</a><a href="reacao/">Reflexo</a><a class="report" href="relatorio/">Relatório</a></nav></header>
+
+<main id="conteudo">
+<section class="hero">
+<h1>Seu monitor está rodando a <strong id="hz" class="live">medindo</strong></h1>
+<p id="verdict" aria-live="polite">Deixe esta aba na frente por dois segundos.</p>
+<canvas id="wave" aria-hidden="true"></canvas>
+<div class="actions"><a class="btn" href="ghosting/">Testar ghosting</a><a class="btn alt" href="relatorio/">Montar relatório do setup</a></div>
+</section>
+<section class="index"><h2>Escolha o que testar</h2>
+<div class="row"><h3>Monitor</h3><ul><li><a href="hz-do-monitor/"><span>Hz do monitor</span><small>Taxa de atualização real</small><output data-result="hz-do-monitor"></output></a></li><li><a href="ghosting/"><span>Ghosting</span><small>Rastro em movimento</small><output data-result="ghosting"></output></a></li><li><a href="comparar-fps/"><span>Comparar FPS</span><small>30, 60, 120 e o máximo</small><output data-result="comparar-fps"></output></a></li><li><a href="quadros-pulados/"><span>Quadros pulados</span><small>Confirme overclock de tela</small><output data-result="quadros-pulados"></output></a></li><li><a href="pixel-morto/"><span>Pixel morto</span><small>Cores sólidas em tela cheia</small><output data-result="pixel-morto"></output></a></li><li><a href="cores-e-preto/"><span>Preto, branco e degradê</span><small>Detalhe no escuro e no claro</small><output data-result="cores-e-preto"></output></a></li></ul></div>
+<div class="row"><h3>Mouse</h3><ul><li><a href="hz-do-mouse/"><span>Hz do mouse</span><small>Polling rate</small><output data-result="hz-do-mouse"></output></a></li><li><a href="botoes-do-mouse/"><span>Botões e scroll</span><small>Acha clique duplo com defeito</small><output data-result="botoes-do-mouse"></output></a></li><li><a href="cliques-por-segundo/"><span>Cliques por segundo</span><small>Seu CPS em 5 ou 10 s</small><output data-result="cliques-por-segundo"></output></a></li><li><a href="dpi-do-mouse/"><span>DPI aproximado</span><small>Com uma régua</small><output data-result="dpi-do-mouse"></output></a></li></ul></div>
+<div class="row"><h3>Teclado</h3><ul><li><a href="teclado/"><span>Teclas e anti-ghosting</span><small>Todas as teclas, ABNT2 ou ANSI</small><output data-result="teclado"></output></a></li><li><a href="hz-do-teclado/"><span>Hz do teclado</span><small>Estimativa do polling rate</small><output data-result="hz-do-teclado"></output></a></li></ul></div>
+<div class="row"><h3>Áudio</h3><ul><li><a href="microfone/"><span>Microfone</span><small>Volume, ruído e gravação</small><output data-result="microfone"></output></a></li><li><a href="fone/"><span>Fone, grave e agudo</span><small>Esquerdo, direito e frequências</small><output data-result="fone"></output></a></li></ul></div>
+<div class="row"><h3>Controle</h3><ul><li><a href="controle/"><span>Botões, analógicos e drift</span><small>Xbox, PlayStation e outros</small><output data-result="controle"></output></a></li></ul></div>
+<div class="row"><h3>Reflexo</h3><ul><li><a href="reacao/"><span>Tempo de reação</span><small>Média de 5 tentativas</small><output data-result="reacao"></output></a></li><li><a href="mira/"><span>Treino de mira</span><small>30 alvos contra o relógio</small><output data-result="mira"></output></a></li><li><a href="input-lag/"><span>Input lag</span><small>Estimativa e medição com celular</small><output data-result="input-lag"></output></a></li></ul></div>
+</section>
+<section class="band"><h2>Junte tudo em uma imagem</h2><p>O relatório mostra seu PC, seus periféricos e os resultados dos testes, pronto para mandar no Discord.</p><a class="btn dark" href="relatorio/">Montar relatório do setup</a></section>
+</main>
+<footer><p>Os testes rodam no seu navegador. O Hertzou não tem cadastro e não envia seus dados nem o áudio do microfone.</p><p><a href="https://github.com/odavyyy/hertzou">Código no GitHub</a></p></footer>
+<script type="module" src="js/pages/inicio.js"></script>
+</body>
+</html>

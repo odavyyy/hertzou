@@ -1,0 +1,7 @@
+planejamento/
+node_modules/
+.claude/
+.impeccable/
+PRODUCT.md
+dxdiag*.txt
+*.log

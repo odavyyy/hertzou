@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste de cliques por segundo (CPS) | Hertzou</title>
+<meta name="description" content="O tempo começa no primeiro clique.">
+<meta name="theme-color" content="#0C2C33">
+<meta property="og:title" content="Teste de cliques por segundo (CPS) | Hertzou"><meta property="og:description" content="O tempo começa no primeiro clique.">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:image" content="https://odavyyy.github.io/hertzou/capa.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://odavyyy.github.io/hertzou/cliques-por-segundo/">
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body data-page="cliques-por-segundo">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top"><a class="logo" href="../" aria-label="Hertzou, início"><svg viewBox="0 0 44 34" aria-hidden="true"><path d="M2 28V6H16V28H27V6H35V28H42V6"/></svg><span>hertzou</span></a>
+<nav class="main" aria-label="Principal"><a href="../hz-do-monitor/">Monitor</a><a href="../hz-do-mouse/" aria-current="true">Mouse</a><a href="../teclado/">Teclado</a><a href="../microfone/">Áudio</a><a href="../controle/">Controle</a><a href="../reacao/">Reflexo</a><a class="report" href="../relatorio/">Relatório</a></nav></header>
+<nav class="sub" aria-label="Testes de mouse"><a href="../hz-do-mouse/">Hz do mouse</a><a href="../botoes-do-mouse/">Botões e scroll</a><a href="../cliques-por-segundo/" aria-current="page">Cliques por segundo</a><a href="../dpi-do-mouse/">DPI aproximado</a></nav>
+<main id="conteudo">
+<div class="intro"><h1>Quantos cliques você dá por segundo</h1><p>O tempo começa no primeiro clique.</p></div>
+<div class="tools"><label for="secs">Duração<select id="secs"><option value="5" selected>5 segundos</option><option value="10">10 segundos</option><option value="30">30 segundos</option></select></label></div>
+<button id="area" class="stage center clicker"><span class="big"><span id="cps">0,0</span> <small>CPS</small></span><span id="call">Clique aqui para começar</span></button>
+<dl class="facts"><div><dt>Cliques</dt><dd id="clicks">0</dd></div><div><dt>Tempo restante</dt><dd id="left">--</dd></div><div><dt>Seu recorde</dt><dd id="best">--</dd></div></dl><p id="status" class="status" aria-live="polite"></p>
+<noscript><p class="note">Este teste precisa de JavaScript ligado.</p></noscript>
+<section class="help"><h2>Como ler o resultado</h2><p>Clicando normal, a maioria das pessoas fica entre 5 e 8 CPS. Técnicas como jitter e butterfly passam disso, mas forçam o pulso e alguns servidores punem. Pare se doer.</p></section>
+<nav class="next" aria-label="Continuar"><a href="../dpi-do-mouse/">Próximo: DPI aproximado</a></nav>
+</main>
+<footer><p>Os testes rodam no seu navegador. O Hertzou não tem cadastro e não envia seus dados nem o áudio do microfone.</p><p><a href="https://github.com/odavyyy/hertzou">Código no GitHub</a></p></footer>
+<script type="module" src="../js/pages/cliques-por-segundo.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste de Hz do monitor | Hertzou</title>
+<meta name="description" content="O teste conta os quadros que o navegador desenha durante quatro segundos.">
+<meta name="theme-color" content="#0C2C33">
+<meta property="og:title" content="Teste de Hz do monitor | Hertzou"><meta property="og:description" content="O teste conta os quadros que o navegador desenha durante quatro segundos.">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:image" content="https://odavyyy.github.io/hertzou/capa.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://odavyyy.github.io/hertzou/hz-do-monitor/">
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body data-page="hz-do-monitor">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top"><a class="logo" href="../" aria-label="Hertzou, início"><svg viewBox="0 0 44 34" aria-hidden="true"><path d="M2 28V6H16V28H27V6H35V28H42V6"/></svg><span>hertzou</span></a>
+<nav class="main" aria-label="Principal"><a href="../hz-do-monitor/" aria-current="true">Monitor</a><a href="../hz-do-mouse/">Mouse</a><a href="../teclado/">Teclado</a><a href="../microfone/">Áudio</a><a href="../controle/">Controle</a><a href="../reacao/">Reflexo</a><a class="report" href="../relatorio/">Relatório</a></nav></header>
+<nav class="sub" aria-label="Testes de monitor"><a href="../hz-do-monitor/" aria-current="page">Hz do monitor</a><a href="../ghosting/">Ghosting</a><a href="../comparar-fps/">Comparar FPS</a><a href="../quadros-pulados/">Quadros pulados</a><a href="../pixel-morto/">Pixel morto</a><a href="../cores-e-preto/">Preto, branco e degradê</a></nav>
+<main id="conteudo">
+<div class="intro"><h1>Quantos Hz seu monitor está usando</h1><p>O teste conta os quadros que o navegador desenha durante quatro segundos.</p></div>
+<section class="stage center"><p class="big"><span id="hz">--</span> <small>Hz</small></p><p id="status" class="status" aria-live="polite">Medindo. Não troque de aba.</p><progress id="bar" max="1" value="0" aria-label="Andamento da medição"></progress></section>
+<dl class="facts"><div><dt>Tempo por quadro</dt><dd id="ms">--</dd></div><div><dt>Quadros contados</dt><dd id="frames">--</dd></div><div><dt>Quadros perdidos</dt><dd id="lost">--</dd></div></dl>
+<div class="tools"><label for="claimed">Meu monitor é de<select id="claimed"><option value="">Não sei</option><option value="60">60 Hz</option><option value="75">75 Hz</option><option value="100">100 Hz</option><option value="120">120 Hz</option><option value="144">144 Hz</option><option value="165">165 Hz</option><option value="180">180 Hz</option><option value="240">240 Hz</option><option value="280">280 Hz</option><option value="360">360 Hz</option><option value="480">480 Hz</option><option value="540">540 Hz</option></select></label><button id="again">Medir de novo</button></div>
+<noscript><p class="note">Este teste precisa de JavaScript ligado.</p></noscript>
+<section class="help"><h2>Como ler o resultado</h2><p>O número é a taxa que o Windows e o navegador estão usando agora. Se ele ficou abaixo do que você comprou, confira nesta ordem:</p><ol><li>No Windows, abra Configurações, Sistema, Tela, Exibição avançada e escolha a maior taxa.</li><li>Use DisplayPort ou o cabo HDMI que veio com o monitor.</li><li>No notebook, ligue na tomada e desligue a economia de energia.</li><li>Com dois monitores, deixe o navegador inteiro na tela que você quer medir.</li></ol></section>
+<nav class="next" aria-label="Continuar"><a href="../ghosting/">Próximo: Ghosting</a></nav>
+</main>
+<footer><p>Os testes rodam no seu navegador. O Hertzou não tem cadastro e não envia seus dados nem o áudio do microfone.</p><p><a href="https://github.com/odavyyy/hertzou">Código no GitHub</a></p></footer>
+<script type="module" src="../js/pages/hz-do-monitor.js"></script>
+</body>
+</html>

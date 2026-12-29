@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste de microfone | Hertzou</title>
+<meta name="description" content="Fale normalmente, veja o volume e grave até 15 segundos para ouvir. O áudio fica só no seu navegador.">
+<meta name="theme-color" content="#0C2C33">
+<meta property="og:title" content="Teste de microfone | Hertzou"><meta property="og:description" content="Fale normalmente, veja o volume e grave até 15 segundos para ouvir. O áudio fica só no seu navegador.">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:image" content="https://odavyyy.github.io/hertzou/capa.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://odavyyy.github.io/hertzou/microfone/">
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body data-page="microfone">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top"><a class="logo" href="../" aria-label="Hertzou, início"><svg viewBox="0 0 44 34" aria-hidden="true"><path d="M2 28V6H16V28H27V6H35V28H42V6"/></svg><span>hertzou</span></a>
+<nav class="main" aria-label="Principal"><a href="../hz-do-monitor/">Monitor</a><a href="../hz-do-mouse/">Mouse</a><a href="../teclado/">Teclado</a><a href="../microfone/" aria-current="true">Áudio</a><a href="../controle/">Controle</a><a href="../reacao/">Reflexo</a><a class="report" href="../relatorio/">Relatório</a></nav></header>
+<nav class="sub" aria-label="Testes de áudio"><a href="../microfone/" aria-current="page">Microfone</a><a href="../fone/">Fone, grave e agudo</a></nav>
+<main id="conteudo">
+<div class="intro"><h1>Escute como seu microfone está saindo</h1><p>Fale normalmente, veja o volume e grave até 15 segundos para ouvir. O áudio fica só no seu navegador.</p></div>
+<section class="stage center"><canvas id="scope" class="plot tall" aria-hidden="true"></canvas><div class="meter" aria-hidden="true"><i id="level"></i></div><p id="status" class="status" aria-live="polite">Microfone desligado.</p><div class="actions"><button id="start" class="btn">Ligar microfone</button><button id="rec" hidden>Gravar</button></div><audio id="play" controls hidden></audio></section>
+<dl class="facts"><div><dt>Volume agora</dt><dd id="db">--</dd></div><div><dt>Pico</dt><dd id="peak">--</dd></div><div><dt>Ruído de fundo</dt><dd id="noise">--</dd></div><div><dt>Qualidade</dt><dd id="rate">--</dd></div></dl>
+<div class="tools"><label for="device">Microfone<select id="device" disabled><option>Ligue para escolher</option></select></label></div>
+<noscript><p class="note">Este teste precisa de JavaScript ligado.</p></noscript>
+<section class="help"><h2>Como ler o resultado</h2><ul><li><strong>Volume falando:</strong> picos entre -18 e -6 dB são um bom ponto. Em 0 dB o som estoura.</li><li><strong>Ruído de fundo:</strong> fique quieto alguns segundos. Abaixo de -55 dB é um ambiente silencioso. Acima de -40 dB, seus amigos ouvem o ventilador.</li></ul><p>O teste pede ao navegador o som sem redução de ruído e sem ganho automático. No Discord, os filtros do próprio Discord mudam o resultado.</p></section>
+<nav class="next" aria-label="Continuar"><a href="../fone/">Próximo: Fone, grave e agudo</a></nav>
+</main>
+<footer><p>Os testes rodam no seu navegador. O Hertzou não tem cadastro e não envia seus dados nem o áudio do microfone.</p><p><a href="https://github.com/odavyyy/hertzou">Código no GitHub</a></p></footer>
+<script type="module" src="../js/pages/microfone.js"></script>
+</body>
+</html>

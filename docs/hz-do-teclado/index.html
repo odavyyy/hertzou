@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste de Hz do teclado | Hertzou</title>
+<meta name="description" content="Role os dedos por várias teclas ao mesmo tempo, o mais rápido que conseguir, por uns 15 segundos.">
+<meta name="theme-color" content="#0C2C33">
+<meta property="og:title" content="Teste de Hz do teclado | Hertzou"><meta property="og:description" content="Role os dedos por várias teclas ao mesmo tempo, o mais rápido que conseguir, por uns 15 segundos.">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:image" content="https://odavyyy.github.io/hertzou/capa.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://odavyyy.github.io/hertzou/hz-do-teclado/">
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body data-page="hz-do-teclado">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top"><a class="logo" href="../" aria-label="Hertzou, início"><svg viewBox="0 0 44 34" aria-hidden="true"><path d="M2 28V6H16V28H27V6H35V28H42V6"/></svg><span>hertzou</span></a>
+<nav class="main" aria-label="Principal"><a href="../hz-do-monitor/">Monitor</a><a href="../hz-do-mouse/">Mouse</a><a href="../teclado/" aria-current="true">Teclado</a><a href="../microfone/">Áudio</a><a href="../controle/">Controle</a><a href="../reacao/">Reflexo</a><a class="report" href="../relatorio/">Relatório</a></nav></header>
+<nav class="sub" aria-label="Testes de teclado"><a href="../teclado/">Teclas e anti-ghosting</a><a href="../hz-do-teclado/" aria-current="page">Hz do teclado</a></nav>
+<main id="conteudo">
+<div class="intro"><h1>Estime os Hz do seu teclado</h1><p>Role os dedos por várias teclas ao mesmo tempo, o mais rápido que conseguir, por uns 15 segundos.</p></div>
+<section class="stage center"><p class="big"><span id="hz">--</span> <small>Hz ou mais</small></p><p id="status" class="status" aria-live="polite">Esprema várias letras juntas para começar.</p><progress id="bar" max="150" value="0" aria-label="Amostras coletadas"></progress></section>
+<dl class="facts"><div><dt>Intervalos medidos</dt><dd id="samples">0</dd></div><div><dt>Menor intervalo típico</dt><dd id="ms">--</dd></div></dl><div class="tools"><button id="again">Zerar</button></div>
+<noscript><p class="note">Este teste precisa de JavaScript ligado.</p></noscript>
+<section class="help"><h2>Como ler o resultado</h2><p>Este número é uma estimativa mínima. O navegador só vê a hora em que cada tecla chega, não o sinal do cabo. Se dois sinais chegam com 1 ms de diferença, o teclado provavelmente roda a 1000 Hz ou perto disso.</p><p>Teclados de 4000 ou 8000 Hz não dá para confirmar aqui, porque o relógio do navegador e a varredura das teclas não deixam ver diferenças tão pequenas.</p></section>
+<nav class="next" aria-label="Continuar"><a href="../microfone/">Próximo: Microfone</a></nav>
+</main>
+<footer><p>Os testes rodam no seu navegador. O Hertzou não tem cadastro e não envia seus dados nem o áudio do microfone.</p><p><a href="https://github.com/odavyyy/hertzou">Código no GitHub</a></p></footer>
+<script type="module" src="../js/pages/hz-do-teclado.js"></script>
+</body>
+</html>

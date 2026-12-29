@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste de controle e drift | Hertzou</title>
+<meta name="description" content="Conecte por cabo ou Bluetooth e aperte qualquer botão para ele aparecer.">
+<meta name="theme-color" content="#0C2C33">
+<meta property="og:title" content="Teste de controle e drift | Hertzou"><meta property="og:description" content="Conecte por cabo ou Bluetooth e aperte qualquer botão para ele aparecer.">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:image" content="https://odavyyy.github.io/hertzou/capa.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://odavyyy.github.io/hertzou/controle/">
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body data-page="controle">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top"><a class="logo" href="../" aria-label="Hertzou, início"><svg viewBox="0 0 44 34" aria-hidden="true"><path d="M2 28V6H16V28H27V6H35V28H42V6"/></svg><span>hertzou</span></a>
+<nav class="main" aria-label="Principal"><a href="../hz-do-monitor/">Monitor</a><a href="../hz-do-mouse/">Mouse</a><a href="../teclado/">Teclado</a><a href="../microfone/">Áudio</a><a href="../controle/" aria-current="true">Controle</a><a href="../reacao/">Reflexo</a><a class="report" href="../relatorio/">Relatório</a></nav></header>
+
+<main id="conteudo">
+<div class="intro"><h1>Teste o controle e descubra se tem drift</h1><p>Conecte por cabo ou Bluetooth e aperte qualquer botão para ele aparecer.</p></div>
+<section class="stage"><p id="status" class="status" aria-live="polite">Esperando um controle. Aperte qualquer botão nele.</p><div id="pad" hidden><div class="sticks"><figure><canvas id="s0" width="200" height="200" role="img" aria-label="Analógico esquerdo"></canvas><figcaption>Esquerdo <span id="v0"></span></figcaption></figure><figure><canvas id="s1" width="200" height="200" role="img" aria-label="Analógico direito"></canvas><figcaption>Direito <span id="v1"></span></figcaption></figure></div><ul id="btns" class="btns"></ul></div></section>
+<div class="tools"><button id="drift">Medir drift</button><button id="vib">Testar vibração</button></div><p id="verdict" class="status" aria-live="polite"></p>
+<noscript><p class="note">Este teste precisa de JavaScript ligado.</p></noscript>
+<section class="help"><h2>Como ler o resultado</h2><p>Para medir o drift, solte o controle na mesa e clique em Medir drift. O teste olha os analógicos parados por três segundos.</p><p>Folga pequena é normal e a zona morta do jogo resolve. Se o ponto anda sozinho, aumente a zona morta no jogo, calibre no Windows ou troque o analógico.</p><p>A vibração funciona melhor no Chrome e no Edge.</p></section>
+<nav class="next" aria-label="Continuar"><a href="../reacao/">Próximo: Tempo de reação</a></nav>
+</main>
+<footer><p>Os testes rodam no seu navegador. O Hertzou não tem cadastro e não envia seus dados nem o áudio do microfone.</p><p><a href="https://github.com/odavyyy/hertzou">Código no GitHub</a></p></footer>
+<script type="module" src="../js/pages/controle.js"></script>
+</body>
+</html>

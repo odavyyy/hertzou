@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste de teclado e anti-ghosting | Hertzou</title>
+<meta name="description" content="Cada tecla que funciona fica marcada. Segure várias juntas para testar o anti-ghosting.">
+<meta name="theme-color" content="#0C2C33">
+<meta property="og:title" content="Teste de teclado e anti-ghosting | Hertzou"><meta property="og:description" content="Cada tecla que funciona fica marcada. Segure várias juntas para testar o anti-ghosting.">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:image" content="https://odavyyy.github.io/hertzou/capa.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://odavyyy.github.io/hertzou/teclado/">
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body data-page="teclado">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top"><a class="logo" href="../" aria-label="Hertzou, início"><svg viewBox="0 0 44 34" aria-hidden="true"><path d="M2 28V6H16V28H27V6H35V28H42V6"/></svg><span>hertzou</span></a>
+<nav class="main" aria-label="Principal"><a href="../hz-do-monitor/">Monitor</a><a href="../hz-do-mouse/">Mouse</a><a href="../teclado/" aria-current="true">Teclado</a><a href="../microfone/">Áudio</a><a href="../controle/">Controle</a><a href="../reacao/">Reflexo</a><a class="report" href="../relatorio/">Relatório</a></nav></header>
+<nav class="sub" aria-label="Testes de teclado"><a href="../teclado/" aria-current="page">Teclas e anti-ghosting</a><a href="../hz-do-teclado/">Hz do teclado</a></nav>
+<main id="conteudo">
+<div class="intro"><h1>Aperte todas as teclas</h1><p>Cada tecla que funciona fica marcada. Segure várias juntas para testar o anti-ghosting.</p></div>
+<section class="stage kbwrap"><div id="kb" class="kb" role="img" aria-label="Desenho do teclado"></div></section>
+<dl class="facts"><div><dt>Seguradas agora</dt><dd id="now">0</dd></div><div><dt>Máximo juntas</dt><dd id="max">0</dd></div><div><dt>Testadas</dt><dd id="done">--</dd></div><div><dt>Última tecla</dt><dd id="last">--</dd></div></dl>
+<div class="tools"><label for="layout">Layout<select id="layout"><option value="abnt2" selected>ABNT2 (com Ç)</option><option value="ansi">ANSI (americano)</option></select></label><button id="again">Zerar</button><button id="lock">Capturar tudo em tela cheia</button></div><p id="status" class="status" aria-live="polite"></p>
+<noscript><p class="note">Este teste precisa de JavaScript ligado.</p></noscript>
+<section class="help"><h2>Como ler o resultado</h2><ul><li><strong>Anti-ghosting:</strong> segure as teclas que você usa junto, como W, A, Shift, Espaço e R. Se uma não acender, o teclado não aguenta essa combinação.</li><li><strong>Máximo de 6 mais modificadores:</strong> é o limite 6KRO, comum em teclado USB simples. Mais que isso é NKRO.</li><li><strong>Tecla que fica acesa sozinha:</strong> está presa ou com sujeira.</li></ul><p>A tecla Fn não chega ao navegador. Windows, Print Screen e atalhos do sistema só aparecem em alguns casos.</p></section>
+<nav class="next" aria-label="Continuar"><a href="../hz-do-teclado/">Próximo: Hz do teclado</a></nav>
+</main>
+<footer><p>Os testes rodam no seu navegador. O Hertzou não tem cadastro e não envia seus dados nem o áudio do microfone.</p><p><a href="https://github.com/odavyyy/hertzou">Código no GitHub</a></p></footer>
+<script type="module" src="../js/pages/teclado.js"></script>
+</body>
+</html>

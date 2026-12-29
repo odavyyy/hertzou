@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste de pixel morto | Hertzou</title>
+<meta name="description" content="A tela inteira fica de uma cor só. Procure pontos que não combinam com ela.">
+<meta name="theme-color" content="#0C2C33">
+<meta property="og:title" content="Teste de pixel morto | Hertzou"><meta property="og:description" content="A tela inteira fica de uma cor só. Procure pontos que não combinam com ela.">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:image" content="https://odavyyy.github.io/hertzou/capa.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://odavyyy.github.io/hertzou/pixel-morto/">
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body data-page="pixel-morto">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top"><a class="logo" href="../" aria-label="Hertzou, início"><svg viewBox="0 0 44 34" aria-hidden="true"><path d="M2 28V6H16V28H27V6H35V28H42V6"/></svg><span>hertzou</span></a>
+<nav class="main" aria-label="Principal"><a href="../hz-do-monitor/" aria-current="true">Monitor</a><a href="../hz-do-mouse/">Mouse</a><a href="../teclado/">Teclado</a><a href="../microfone/">Áudio</a><a href="../controle/">Controle</a><a href="../reacao/">Reflexo</a><a class="report" href="../relatorio/">Relatório</a></nav></header>
+<nav class="sub" aria-label="Testes de monitor"><a href="../hz-do-monitor/">Hz do monitor</a><a href="../ghosting/">Ghosting</a><a href="../comparar-fps/">Comparar FPS</a><a href="../quadros-pulados/">Quadros pulados</a><a href="../pixel-morto/" aria-current="page">Pixel morto</a><a href="../cores-e-preto/">Preto, branco e degradê</a></nav>
+<main id="conteudo">
+<div class="intro"><h1>Procure pixel morto ou preso</h1><p>A tela inteira fica de uma cor só. Procure pontos que não combinam com ela.</p></div>
+<section class="stage center neutral"><p>Limpe a tela antes, porque poeira parece pixel morto.</p><button id="start" class="btn">Abrir em tela cheia</button><p>Clique, espaço ou setas trocam a cor. Esc sai.</p></section>
+<div id="fill" class="fill" hidden tabindex="-1" role="application" aria-label="Cor sólida. Esc para sair."><p id="hint">Clique troca a cor. Esc sai.</p><button id="exit">Sair</button></div>
+<noscript><p class="note">Este teste precisa de JavaScript ligado.</p></noscript>
+<section class="help"><h2>Como ler o resultado</h2><ul><li><strong>Ponto preto em todas as cores:</strong> pixel morto. Não tem conserto.</li><li><strong>Ponto vermelho, verde ou azul no preto:</strong> pixel preso. Às vezes volta sozinho.</li><li><strong>Manchas claras nos cantos do preto:</strong> vazamento de luz, comum em painel IPS.</li></ul><p>Achou um defeito em monitor novo? Fotografe e veja a política de pixel do fabricante antes do prazo de devolução acabar.</p></section>
+<nav class="next" aria-label="Continuar"><a href="../cores-e-preto/">Próximo: Preto, branco e degradê</a></nav>
+</main>
+<footer><p>Os testes rodam no seu navegador. O Hertzou não tem cadastro e não envia seus dados nem o áudio do microfone.</p><p><a href="https://github.com/odavyyy/hertzou">Código no GitHub</a></p></footer>
+<script type="module" src="../js/pages/pixel-morto.js"></script>
+</body>
+</html>

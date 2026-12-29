@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste de input lag | Hertzou</title>
+<meta name="description" content="O navegador só enxerga uma parte do atraso. Para ver o caminho inteiro, use a câmera lenta do celular.">
+<meta name="theme-color" content="#0C2C33">
+<meta property="og:title" content="Teste de input lag | Hertzou"><meta property="og:description" content="O navegador só enxerga uma parte do atraso. Para ver o caminho inteiro, use a câmera lenta do celular.">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:image" content="https://odavyyy.github.io/hertzou/capa.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://odavyyy.github.io/hertzou/input-lag/">
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body data-page="input-lag">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top"><a class="logo" href="../" aria-label="Hertzou, início"><svg viewBox="0 0 44 34" aria-hidden="true"><path d="M2 28V6H16V28H27V6H35V28H42V6"/></svg><span>hertzou</span></a>
+<nav class="main" aria-label="Principal"><a href="../hz-do-monitor/">Monitor</a><a href="../hz-do-mouse/">Mouse</a><a href="../teclado/">Teclado</a><a href="../microfone/">Áudio</a><a href="../controle/">Controle</a><a href="../reacao/" aria-current="true">Reflexo</a><a class="report" href="../relatorio/">Relatório</a></nav></header>
+<nav class="sub" aria-label="Testes de reflexo"><a href="../reacao/">Tempo de reação</a><a href="../mira/">Treino de mira</a><a href="../input-lag/" aria-current="page">Input lag</a></nav>
+<main id="conteudo">
+<div class="intro"><h1>Meça o input lag do seu setup</h1><p>O navegador só enxerga uma parte do atraso. Para ver o caminho inteiro, use a câmera lenta do celular.</p></div>
+<section class="split"><div class="stage"><h2>Parte do navegador</h2><button id="area" class="clicker lagbox">Clique aqui 20 vezes</button><dl class="counts"><div><dt>Do clique até o quadro pronto</dt><dd id="lag">--</dd></div><div><dt>Cliques</dt><dd id="n">0 de 20</dd></div></dl></div>
+<div class="stage"><h2>Caminho inteiro, com celular</h2><ol><li>Filme o mouse e o quadro ao lado em câmera lenta.</li><li>Clique no quadro. Ele fica branco.</li><li>No vídeo, conte os quadros entre o dedo apertar e o branco aparecer.</li></ol><div class="tools"><label for="fps">Câmera em FPS<input id="fps" type="number" min="30" max="2000" value="240"></label><label for="fr">Quadros contados<input id="fr" type="number" min="0" max="2000" value="12"></label></div><p class="big mid" aria-live="polite"><span id="total">50</span> <small>ms no total</small></p></div></section>
+<noscript><p class="note">Este teste precisa de JavaScript ligado.</p></noscript>
+<section class="help"><h2>Como ler o resultado</h2><p>A primeira medida é o tempo entre o navegador receber o clique e entregar o quadro com a mudança. Ela não inclui o mouse, o cabo nem o tempo de resposta do painel, então serve só para comparar configurações no mesmo PC.</p><p>A medida com celular pega tudo. Com câmera de 240 FPS, a margem de erro é de uns 4 ms por quadro contado errado.</p></section>
+<nav class="next" aria-label="Continuar"><a href="../relatorio/">Próximo: relatório do setup</a></nav>
+</main>
+<footer><p>Os testes rodam no seu navegador. O Hertzou não tem cadastro e não envia seus dados nem o áudio do microfone.</p><p><a href="https://github.com/odavyyy/hertzou">Código no GitHub</a></p></footer>
+<script type="module" src="../js/pages/input-lag.js"></script>
+</body>
+</html>

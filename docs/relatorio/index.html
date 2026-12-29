@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatório do setup | Hertzou</title>
+<meta name="description" content="O que dá para descobrir já vem preenchido. Complete o resto, corrija o que quiser e salve a imagem.">
+<meta name="theme-color" content="#0C2C33">
+<meta property="og:title" content="Relatório do setup | Hertzou"><meta property="og:description" content="O que dá para descobrir já vem preenchido. Complete o resto, corrija o que quiser e salve a imagem.">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:image" content="https://odavyyy.github.io/hertzou/capa.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://odavyyy.github.io/hertzou/relatorio/">
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body data-page="relatorio">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top"><a class="logo" href="../" aria-label="Hertzou, início"><svg viewBox="0 0 44 34" aria-hidden="true"><path d="M2 28V6H16V28H27V6H35V28H42V6"/></svg><span>hertzou</span></a>
+<nav class="main" aria-label="Principal"><a href="../hz-do-monitor/">Monitor</a><a href="../hz-do-mouse/">Mouse</a><a href="../teclado/">Teclado</a><a href="../microfone/">Áudio</a><a href="../controle/">Controle</a><a href="../reacao/">Reflexo</a><a class="report" href="../relatorio/" aria-current="page">Relatório</a></nav></header>
+
+<main id="conteudo">
+<div class="intro"><h1>Relatório do seu setup</h1><p>O que dá para descobrir já vem preenchido. Complete o resto, corrija o que quiser e salve a imagem.</p></div>
+<section class="stage import"><div><h2>Puxar o PC completo no Windows</h2><p>O navegador não vê o modelo do processador nem o do monitor. Um arquivo do próprio Windows mostra os dois:</p><ol><li>Aperte Windows + R, digite <kbd>dxdiag</kbd> e dê Enter.</li><li>Clique em Salvar Todas as Informações e guarde o arquivo.</li><li>Escolha o arquivo aqui.</li></ol><p>Ele é lido aqui mesmo. O nome do seu PC e os números de identificação são ignorados.</p></div><div><label class="btn" for="dx">Escolher arquivo do dxdiag</label><input id="dx" type="file" accept=".txt,text/plain" class="vh"><p id="status" class="status" aria-live="polite"></p></div></section>
+<form id="form" class="spec" autocomplete="off"></form>
+<section class="results"><h2>Resultados dos testes</h2><dl id="res" class="facts"></dl><p id="none" class="note">Nenhum teste feito ainda. Os resultados entram aqui sozinhos conforme você testa.</p></section>
+<section><h2>Sua imagem</h2><canvas id="card" class="card" width="1200" height="1200" role="img" aria-label="Prévia do relatório do setup"></canvas><div class="tools"><button id="png" class="btn">Baixar imagem</button><button id="copy">Copiar texto</button><button id="share" hidden>Compartilhar</button><button id="wipe">Apagar tudo</button></div><p id="done" class="status" aria-live="polite"></p></section>
+<noscript><p class="note">Este teste precisa de JavaScript ligado.</p></noscript>
+
+
+</main>
+<footer><p>Os testes rodam no seu navegador. O Hertzou não tem cadastro e não envia seus dados nem o áudio do microfone.</p><p><a href="https://github.com/odavyyy/hertzou">Código no GitHub</a></p></footer>
+<script type="module" src="../js/pages/relatorio.js"></script>
+</body>
+</html>
