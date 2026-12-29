@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teste de polling rate do mouse | Hertzou</title>
-<meta name="description" content="Faça círculos rápidos dentro da área por alguns segundos.">
+<meta name="description" content="Teste de polling rate do mouse online: descubra se seu mouse roda a 125, 500, 1000 Hz ou mais direto no navegador.">
 <meta name="theme-color" content="#0C2C33">
-<meta property="og:title" content="Teste de polling rate do mouse | Hertzou"><meta property="og:description" content="Faça círculos rápidos dentro da área por alguns segundos.">
+<meta property="og:title" content="Teste de polling rate do mouse | Hertzou"><meta property="og:description" content="Teste de polling rate do mouse online: descubra se seu mouse roda a 125, 500, 1000 Hz ou mais direto no navegador.">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:image" content="https://odavyyy.github.io/hertzou/capa.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://odavyyy.github.io/hertzou/hz-do-mouse/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Teste de polling rate do mouse","description":"Teste de polling rate do mouse online: descubra se seu mouse roda a 125, 500, 1000 Hz ou mais direto no navegador.","url":"https://odavyyy.github.io/hertzou/hz-do-mouse/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"pt-BR","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"Hertzou","url":"https://odavyyy.github.io/hertzou/"}}</script>
 <link rel="icon" href="../icone.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../estilo.css">
@@ -20,7 +21,7 @@
 <nav class="main" aria-label="Principal"><a href="../hz-do-monitor/">Monitor</a><a href="../hz-do-mouse/" aria-current="true">Mouse</a><a href="../teclado/">Teclado</a><a href="../microfone/">Áudio</a><a href="../controle/">Controle</a><a href="../reacao/">Reflexo</a><a class="report" href="../relatorio/">Relatório</a></nav></header>
 <nav class="sub" aria-label="Testes de mouse"><a href="../hz-do-mouse/" aria-current="page">Hz do mouse</a><a href="../botoes-do-mouse/">Botões e scroll</a><a href="../cliques-por-segundo/">Cliques por segundo</a><a href="../dpi-do-mouse/">DPI aproximado</a></nav>
 <main id="conteudo">
-<div class="intro"><h1>Quantos Hz seu mouse entrega</h1><p>Faça círculos rápidos dentro da área por alguns segundos.</p></div>
+<div class="intro"><h1>Teste o polling rate do seu mouse</h1><p>Faça círculos rápidos dentro da área por alguns segundos.</p></div>
 <section id="area" class="stage center pad"><p class="big"><span id="hz">--</span> <small>Hz</small></p><p id="status" class="status" aria-live="polite">Mexa o mouse rápido aqui dentro.</p><canvas id="plot" class="plot" aria-hidden="true"></canvas></section>
 <dl class="facts"><div><dt>Resultado</dt><dd id="typical">--</dd></div><div><dt>Intervalo</dt><dd id="ms">--</dd></div><div><dt>Pico</dt><dd id="peak">--</dd></div><div><dt>Estabilidade</dt><dd id="stability">--</dd></div></dl>
 <div class="tools"><button id="again">Zerar</button></div><p id="support" class="note" hidden>Este navegador entrega o movimento no ritmo da tela, então o número pode ficar perto do Hz do monitor. Use Chrome ou Edge no computador.</p>

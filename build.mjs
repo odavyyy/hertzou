@@ -21,6 +21,7 @@ const layout = ({ slug, title, desc, body, script, root }) => {
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:image" content="${URL_BASE}capa.png">
 <meta name="twitter:card" content="summary_large_image">
 ${slug === '404' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${URL_BASE}${slug ? slug + '/' : ''}">`}
+${slug === '404' ? '' : `<script type="application/ld+json">${JSON.stringify(slug ? { '@context': 'https://schema.org', '@type': 'WebApplication', name: title.split(' | ')[0], description: desc, url: `${URL_BASE}${slug}/`, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: 'pt-BR', isAccessibleForFree: true, isPartOf: { '@type': 'WebSite', name: 'Hertzou', url: URL_BASE } } : { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Hertzou', url: URL_BASE, description: desc, inLanguage: 'pt-BR' })}</script>`}
 <link rel="icon" href="${root}icone.svg" type="image/svg+xml">
 <link rel="preload" href="${root}fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}estilo.css">
@@ -55,10 +56,10 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT);
 cpSync('src/site', OUT, { recursive: true });
 writeFileSync(`${OUT}/.nojekyll`, '');
-writeFileSync(`${OUT}/index.html`, layout({ slug: '', title: 'Hertzou: teste monitor, mouse, teclado e áudio', desc: home.desc, body: home.body(groups, pages), script: 'inicio', root: '' }));
+writeFileSync(`${OUT}/index.html`, layout({ slug: '', title: 'Teste de monitor, mouse, teclado e microfone | Hertzou', desc: home.desc, body: home.body(groups, pages), script: 'inicio', root: '' }));
 for (const [slug, p] of Object.entries(pages)) {
   mkdirSync(`${OUT}/${slug}`);
-  writeFileSync(`${OUT}/${slug}/index.html`, layout({ slug, title: `${p.title} | Hertzou`, desc: p.lead.replace(/<[^>]+>/g, '').replace(/"/g, '&quot;'), body: testBody(slug, p), script: p.script ?? slug, root: '../' }));
+  writeFileSync(`${OUT}/${slug}/index.html`, layout({ slug, title: `${p.title} | Hertzou`, desc: p.desc, body: testBody(slug, p), script: p.script ?? slug, root: '../' }));
 }
 writeFileSync(`${OUT}/404.html`, layout({ slug: '404', title: 'Página não encontrada | Hertzou', desc: '', body: notFound, root: '/hertzou/' }));
 writeFileSync(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', ...Object.keys(pages).map((s) => s + '/')].map((s) => `<url><loc>${URL_BASE}${s}</loc></url>`).join('')}</urlset>`);
