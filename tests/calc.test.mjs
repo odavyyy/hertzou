@@ -43,9 +43,22 @@ test('DPI, drift e câmera', () => {
   assert.equal(c.cameraLag(12, 240), 50);
 });
 test('Hz do teclado só responde com amostra suficiente', () => {
-  assert.equal(c.keyboardFloorHz([1, 2, 3]).ready, false);
-  const r = c.keyboardFloorHz(Array.from({ length: 60 }, (_, i) => i * 2));
-  near(r.hz, 500, 1);
+  assert.equal(c.keyboardHz([1, 2, 3]).ready, false);
+  assert.equal(c.keyboardHz(Array.from({ length: 60 }, (_, i) => i * 2)).hz, 500);
+});
+test('várias teclas no mesmo relatório não inflam o Hz do teclado', () => {
+  const s = [];
+  for (let i = 0; i < 60; i++) for (let k = 0; k < 2 + (i % 2); k++) s.push(i * 8 + k * 0.4);
+  assert.equal(c.keyboardHz(s).hz, 125);
+});
+test('nome do microfone sem prefixo nem código USB', () => {
+  assert.equal(c.cleanDevice('Padrão - Microfone (7- Marca USB) (3142:0c88)'), 'Microfone (Marca USB)');
+});
+test('dxdiag de notebook híbrido mostra a placa dedicada', () => {
+  const r = parseDxdiag(H('System Information') + 'Processor: Intel Core i7 (16 CPUs), ~2.3GHz\n' + H('Display Devices') +
+    'Card name: Intel(R) UHD Graphics\nDedicated Memory: 128 MB\nCurrent Mode: 1920 x 1080 (32 bit) (144Hz)\nMonitor Name: Painel X\nCard name: NVIDIA GeForce RTX 4060 Laptop GPU\nDedicated Memory: 7957 MB\nCurrent Mode: Unknown\nCard name: Parsec Virtual Display Adapter\nDedicated Memory: 7957 MB\n');
+  assert.equal(r.gpu, 'Intel UHD Graphics + NVIDIA GeForce RTX 4060 Laptop GPU (8 GB)');
+  assert.equal(r.monitor, 'Painel X, 1920 x 1080 a 144 Hz');
 });
 
 const H = (n) => `${'-'.repeat(18)}\r\n${n}\r\n${'-'.repeat(18)}\r\n`;

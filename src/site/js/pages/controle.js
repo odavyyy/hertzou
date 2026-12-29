@@ -36,7 +36,7 @@ function loop(t) {
   }
   requestAnimationFrame(loop);
 }
-$('drift').addEventListener('click', () => { if (!find()) return say('Conecte o controle primeiro.', 'warn', 'verdict'); rest = { l: 0, r: 0, end: performance.now() + 3000 }; say('Medindo. Não encoste no controle.', '', 'verdict'); });
+$('drift').addEventListener('click', () => { const g = find(); if (!g) return say('Conecte o controle primeiro.', 'warn', 'verdict'); if (g.mapping !== 'standard') return say('Este controle usa um padrão próprio, então não dá para medir o drift com segurança. Olhe se os pontos ficam no centro.', 'warn', 'verdict'); rest = { l: 0, r: 0, end: performance.now() + 3000 }; say('Medindo. Não encoste no controle.', '', 'verdict'); });
 $('vib').addEventListener('click', async () => {
   const g = find();
   if (!g) return say('Conecte o controle primeiro.', 'warn', 'verdict');

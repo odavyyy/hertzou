@@ -114,14 +114,14 @@ ${status('Nenhum clique duplo suspeito.')}<div class="tools"><button id="again">
     body: `<section class="stage kbwrap"><div id="kb" class="kb" role="img" aria-label="Desenho do teclado"></div></section>
 <dl class="facts">${out('now', 'Seguradas agora', 0)}${out('max', 'Máximo juntas', 0)}${out('done', 'Testadas')}${out('last', 'Última tecla')}</dl>
 <div class="tools">${select('layout', 'Layout', [['abnt2', 'ABNT2 (com Ç)', true], ['ansi', 'ANSI (americano)']])}<button id="again">Zerar</button><button id="lock">Capturar tudo em tela cheia</button></div>${status('')}`,
-    help: `<ul><li><strong>Anti-ghosting:</strong> segure as teclas que você usa junto, como W, A, Shift, Espaço e R. Se uma não acender, o teclado não aguenta essa combinação.</li><li><strong>Máximo de 6 mais modificadores:</strong> é o limite 6KRO, comum em teclado USB simples. Mais que isso é NKRO.</li><li><strong>Tecla que fica acesa sozinha:</strong> está presa ou com sujeira.</li></ul><p>A tecla Fn não chega ao navegador. Windows, Print Screen e atalhos do sistema só aparecem em alguns casos.</p>`,
+    help: `<ul><li><strong>Anti-ghosting:</strong> segure as teclas que você usa junto, como W, A, Shift, Espaço e R. Se uma não acender, o teclado não aguenta essa combinação.</li><li><strong>Máximo de 6 mais modificadores:</strong> é o limite 6KRO, comum em teclado USB simples. Mais que isso é NKRO.</li><li><strong>Tecla que fica acesa sozinha:</strong> está presa ou com sujeira.</li></ul><p>Tab também é testado. Para navegar pelos botões com o teclado, use Shift + Tab. A tecla Fn não chega ao navegador. Windows, Print Screen e atalhos do sistema só aparecem em alguns casos.</p>`,
   },
   'hz-do-teclado': {
     title: 'Teste de Hz do teclado', short: 'Hz do teclado', tag: 'Estimativa do polling rate',
     h1: 'Estime os Hz do seu teclado', lead: 'Role os dedos por várias teclas ao mesmo tempo, o mais rápido que conseguir, por uns 15 segundos.',
-    body: `<section class="stage center"><p class="big"><span id="hz">--</span> <small>Hz ou mais</small></p>${status('Esprema várias letras juntas para começar.')}<progress id="bar" max="150" value="0" aria-label="Amostras coletadas"></progress></section>
+    body: `<section class="stage center"><p class="big"><span id="hz">--</span> <small>Hz, estimado</small></p>${status('Esprema várias letras juntas para começar.')}<progress id="bar" max="150" value="0" aria-label="Amostras coletadas"></progress></section>
 <dl class="facts">${out('samples', 'Intervalos medidos', 0)}${out('ms', 'Menor intervalo típico')}</dl><div class="tools"><button id="again">Zerar</button></div>`,
-    help: `<p>Este número é uma estimativa mínima. O navegador só vê a hora em que cada tecla chega, não o sinal do cabo. Se dois sinais chegam com 1 ms de diferença, o teclado provavelmente roda a 1000 Hz ou perto disso.</p><p>Teclados de 4000 ou 8000 Hz não dá para confirmar aqui, porque o relógio do navegador e a varredura das teclas não deixam ver diferenças tão pequenas.</p>`,
+    help: `<p>Este número é uma estimativa. O navegador só vê a hora em que cada tecla chega, não o sinal do cabo. O teste procura o menor intervalo que se repete e mostra a taxa padrão mais próxima: 125, 250, 500 ou 1000 Hz.</p><p>Teclados de 4000 ou 8000 Hz não dá para confirmar aqui, porque o relógio do navegador e a varredura das teclas não deixam ver diferenças tão pequenas.</p>`,
   },
   microfone: {
     title: 'Teste de microfone', short: 'Microfone', tag: 'Volume, ruído e gravação',

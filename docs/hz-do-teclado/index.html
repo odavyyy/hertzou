@@ -21,10 +21,10 @@
 <nav class="sub" aria-label="Testes de teclado"><a href="../teclado/">Teclas e anti-ghosting</a><a href="../hz-do-teclado/" aria-current="page">Hz do teclado</a></nav>
 <main id="conteudo">
 <div class="intro"><h1>Estime os Hz do seu teclado</h1><p>Role os dedos por várias teclas ao mesmo tempo, o mais rápido que conseguir, por uns 15 segundos.</p></div>
-<section class="stage center"><p class="big"><span id="hz">--</span> <small>Hz ou mais</small></p><p id="status" class="status" aria-live="polite">Esprema várias letras juntas para começar.</p><progress id="bar" max="150" value="0" aria-label="Amostras coletadas"></progress></section>
+<section class="stage center"><p class="big"><span id="hz">--</span> <small>Hz, estimado</small></p><p id="status" class="status" aria-live="polite">Esprema várias letras juntas para começar.</p><progress id="bar" max="150" value="0" aria-label="Amostras coletadas"></progress></section>
 <dl class="facts"><div><dt>Intervalos medidos</dt><dd id="samples">0</dd></div><div><dt>Menor intervalo típico</dt><dd id="ms">--</dd></div></dl><div class="tools"><button id="again">Zerar</button></div>
 <noscript><p class="note">Este teste precisa de JavaScript ligado.</p></noscript>
-<section class="help"><h2>Como ler o resultado</h2><p>Este número é uma estimativa mínima. O navegador só vê a hora em que cada tecla chega, não o sinal do cabo. Se dois sinais chegam com 1 ms de diferença, o teclado provavelmente roda a 1000 Hz ou perto disso.</p><p>Teclados de 4000 ou 8000 Hz não dá para confirmar aqui, porque o relógio do navegador e a varredura das teclas não deixam ver diferenças tão pequenas.</p></section>
+<section class="help"><h2>Como ler o resultado</h2><p>Este número é uma estimativa. O navegador só vê a hora em que cada tecla chega, não o sinal do cabo. O teste procura o menor intervalo que se repete e mostra a taxa padrão mais próxima: 125, 250, 500 ou 1000 Hz.</p><p>Teclados de 4000 ou 8000 Hz não dá para confirmar aqui, porque o relógio do navegador e a varredura das teclas não deixam ver diferenças tão pequenas.</p></section>
 <nav class="next" aria-label="Continuar"><a href="../microfone/">Próximo: Microfone</a></nav>
 </main>
 <footer><p>Os testes rodam no seu navegador. O Hertzou não tem cadastro e não envia seus dados nem o áudio do microfone.</p><p><a href="https://github.com/odavyyy/hertzou">Código no GitHub</a></p></footer>

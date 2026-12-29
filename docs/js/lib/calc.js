@@ -79,18 +79,21 @@ export function driftVerdict(mag) {
   return { level: 'bad', text: 'Drift: o analógico anda sozinho' };
 }
 
-// Dois sinais em leituras diferentes provam que o período é menor ou igual ao intervalo.
-export function keyboardFloorHz(stamps) {
+// Teclas do mesmo relatório USB chegam quase juntas e nada dizem sobre a taxa, por isso o corte em 0,8 ms.
+export function keyboardHz(stamps) {
   const d = [];
   for (let i = 1; i < stamps.length; i++) {
     const x = stamps[i] - stamps[i - 1];
-    if (x > 0.3 && x < 40) d.push(x);
+    if (x >= 0.8 && x < 40) d.push(x);
   }
   if (d.length < 30) return { ready: false, samples: d.length };
   const ms = percentile(d, 0.05);
-  return { ready: true, samples: d.length, ms, hz: 1000 / ms };
+  return { ready: true, samples: d.length, ms, hz: [125, 250, 500, 1000].reduce((a, b) => (Math.abs(Math.log(b * ms / 1000)) < Math.abs(Math.log(a * ms / 1000)) ? b : a)) };
 }
 
 export const mean = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0);
 
 export function cameraLag(frames, fps) { return fps > 0 ? (frames * 1000) / fps : 0; }
+
+// "Padrão - Microfone (7- Marca) (1234:abcd)" vira "Microfone (Marca)".
+export const cleanDevice = (s) => s.replace(/^(Padrão|Default|Comunicações|Communications)\s*-\s*/i, '').replace(/\s*\([0-9a-f]{4}:[0-9a-f]{4}\)\s*$/i, '').replace(/\(\d+- /, '(').trim();

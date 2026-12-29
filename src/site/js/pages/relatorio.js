@@ -37,7 +37,12 @@ function commit(k) { $(`n-${k}`).textContent = note(k); store.set('setup', spec)
 const note = (k) => { const s = spec[k]?.v ? spec[k].s : ''; return s === 'auto' && NOTE[k] ? NOTE[k] : NOTE[s]; };
 function fill() { for (const [k] of FIELDS) { $(`f-${k}`).value = spec[k]?.v ?? ''; $(`n-${k}`).textContent = note(k); } store.set('setup', spec); draw(); }
 function merge(values, source) {
-  for (const [k, v] of Object.entries(values)) if (v && (!spec[k]?.v || RANK[source] >= RANK[spec[k].s] && spec[k].s !== 'me' && spec[k].s !== 'usb')) spec[k] = { v, s: source };
+  for (const [k, v] of Object.entries(values)) {
+    const now = spec[k];
+    // Campo apagado pela pessoa continua vazio, a menos que ela mesma importe um dxdiag.
+    const free = !now || (now.v ? RANK[now.s] <= RANK[source] : now.s !== 'me' || source === 'dx');
+    if (v && free) spec[k] = { v, s: source };
+  }
   fill();
 }
 const rows = () => FIELDS.filter(([k]) => k !== 'nick' && spec[k]?.v?.trim()).map(([k, l]) => [l, spec[k].v.trim()]);

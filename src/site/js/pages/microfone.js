@@ -1,5 +1,5 @@
 import { $, num, say, saveResult, fit, store } from '../lib/ui.js';
-import { percentile } from '../lib/calc.js';
+import { cleanDevice, percentile } from '../lib/calc.js';
 let stream, ctx, analyser, data, raf, recorder, timer, url, peak = -Infinity, hist = [], lastText = 0, ticket = 0;
 const errors = {
   NotAllowedError: 'O microfone está bloqueado. Clique no cadeado ao lado do endereço, libere o microfone e tente de novo.',
@@ -28,7 +28,7 @@ async function start(id) {
   const track = s.getAudioTracks()[0], set = track.getSettings();
   track.addEventListener('ended', () => { if (stream === s) { stop(); say('O microfone foi desconectado.', 'warn'); } });
   $('rate').textContent = `${num((set.sampleRate ?? ctx.sampleRate) / 1000, 1)} kHz${set.channelCount ? `, ${set.channelCount === 1 ? 'mono' : 'estéreo'}` : ''}`;
-  store.set('mic', track.label);
+  store.set('mic', cleanDevice(track.label));
   const mics = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'audioinput');
   if (mine !== ticket) return;
   $('device').replaceChildren(...mics.map((d, i) => new Option(d.label || `Microfone ${i + 1}`, d.deviceId, false, d.deviceId === set.deviceId))); $('device').disabled = false;

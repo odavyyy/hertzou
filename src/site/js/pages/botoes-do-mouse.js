@@ -17,7 +17,7 @@ area.addEventListener('mousedown', (e) => {
   zone(e.button)?.classList.add('seen', 'on'); bump(`b${e.button}`);
   const gap = chatter.down(e.button, e.timeStamp);
   if (gap !== null) say(`Clique duplo suspeito no botão ${names[e.button]}: ${num(gap)} ms entre os dois. Total: ${chatter.count}.`, 'bad');
-  saveResult('botoes-do-mouse', chatter.count ? `${chatter.count} com defeito` : 'Sem clique duplo');
+  saveResult('botoes-do-mouse', chatter.count ? `${chatter.count} ${chatter.count > 1 ? 'cliques duplos' : 'clique duplo'}` : 'Sem clique duplo');
 });
 addEventListener('mouseup', (e) => { zone(e.button)?.classList.remove('on'); if (area.contains(e.target) && e.button > 2) e.preventDefault(); });
 ['contextmenu', 'auxclick', 'dragstart'].forEach((k) => area.addEventListener(k, (e) => e.preventDefault()));

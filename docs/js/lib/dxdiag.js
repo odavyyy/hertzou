@@ -33,7 +33,8 @@ export function parseDxdiag(text) {
   };
   const displays = group('Display Devices', 'Card name');
   const active = displays.filter((d) => /\d+ x \d+/.test(d['Current Mode'] ?? ''));
-  const gpus = [...new Set(active.map((d) => {
+  // Em notebook híbrido a placa dedicada não tem tela ligada nela, então a lista usa todas as placas reais.
+  const gpus = [...new Set(displays.filter((d) => /nvidia|geforce|amd|radeon|intel|\barc\b|adreno/i.test(d['Card name'] ?? '')).map((d) => {
     const mb = parseInt(d['Dedicated Memory'], 10);
     return clean(d['Card name']) + (mb > 900 ? ` (${Math.round(mb / 1024)} GB)` : '');
   }))];

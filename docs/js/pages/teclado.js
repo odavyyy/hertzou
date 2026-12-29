@@ -37,8 +37,9 @@ const release = (code) => { held.delete(code); keys[code]?.classList.remove('on'
 const onControl = (e) => (e.key === ' ' || e.key === 'Enter' || e.key.startsWith('Arrow')) && e.target.closest?.('button,select,a');
 addEventListener('keydown', (e) => {
   if (!e.code || onControl(e)) return;
-  // Tab, F11, F12 e atalhos continuam funcionando, para ninguém ficar preso na página.
-  if (!['Tab', 'F11', 'F12'].includes(e.code) && !((e.ctrlKey || e.metaKey) && !e.getModifierState('AltGraph') && e.key.length === 1)) e.preventDefault();
+  // Com o foco na página, Tab é testado. Shift+Tab, F11, F12 e atalhos seguem livres, para ninguém ficar preso.
+  const leaves = e.code === 'Tab' && (e.shiftKey || document.activeElement !== document.body);
+  if (!leaves && !['F11', 'F12'].includes(e.code) && !((e.ctrlKey || e.metaKey) && !e.getModifierState('AltGraph') && e.key.length === 1)) e.preventDefault();
   if (e.repeat) return;
   // No Windows, AltGr também manda um Ctrl esquerdo que ninguém apertou.
   if (e.code === 'ControlLeft') ctrlAt = e.timeStamp;
