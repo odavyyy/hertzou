@@ -1,1 +1,1 @@
-{ "name":"hertzou","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node --test"} }
+{ "name":"hertzou","private":true,"type":"module","scripts":{"build":"node build.mjs","dados":"node dados.mjs","test":"node --test"} }

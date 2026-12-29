@@ -47,7 +47,7 @@ addEventListener('keydown', (e) => {
   held.add(e.code); seen.add(e.code); max = Math.max(max, held.size);
   keys[e.code]?.classList.add('seen', 'on');
   $('last').textContent = keys[e.code]?.textContent || e.code;
-  stats(); saveResult('teclado', `Até ${max} teclas juntas`);
+  stats(); saveResult('teclado', `${max} ${max > 1 ? "teclas juntas" : "tecla"}`);
 });
 addEventListener('keyup', (e) => {
   // PrintScreen só avisa quando solta.

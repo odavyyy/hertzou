@@ -19,12 +19,12 @@ export const home = {
 <h1>Seu monitor está rodando a <strong id="hz" class="live">medindo</strong></h1>
 <p id="verdict" aria-live="polite">Deixe esta aba na frente por dois segundos.</p>
 <canvas id="wave" aria-hidden="true"></canvas>
-<div class="actions"><a class="btn" href="ghosting/">Testar ghosting</a><a class="btn alt" href="relatorio/">Montar relatório do setup</a></div>
+<div class="actions"><a class="btn" href="ghosting/">Testar ghosting</a><a class="btn alt" href="relatorio/">Ver a nota do meu PC</a></div>
 </section>
 <section class="index"><h2>Teste seu monitor, mouse, teclado e áudio</h2>
 ${groups.map((g) => `<div class="row"><h3>${g.name}</h3><ul>${g.pages.map((p) => `<li><a href="${p}/"><span>${pages[p].short}</span><small>${pages[p].tag}</small><output data-result="${p}"></output></a></li>`).join('')}</ul></div>`).join('\n')}
 </section>
-<section class="band"><h2>Junte tudo em uma imagem</h2><p>O relatório mostra seu PC, seus periféricos e os resultados dos testes, pronto para mandar no Discord.</p><a class="btn dark" href="relatorio/">Montar relatório do setup</a></section>`,
+<section class="band"><h2>Junte tudo em uma imagem</h2><p>O relatório dá uma nota ao seu PC e mostra seus periféricos e os resultados dos testes, pronto para mandar no Discord.</p><a class="btn dark" href="relatorio/">Ver a nota do meu PC</a></section>`,
 };
 export const notFound = `<div class="intro"><h1>Essa página não existe</h1><p>O endereço pode ter mudado. Todos os testes estão na página inicial.</p><p><a class="btn" href="/hertzou/">Ver os testes</a></p></div>`;
 
@@ -187,11 +187,13 @@ ${status('Nenhum clique duplo suspeito.')}<div class="tools"><button id="again">
     help: `<p>A primeira medida é o tempo entre o navegador receber o clique e entregar o quadro com a mudança. Ela não inclui o mouse, o cabo nem o tempo de resposta do painel, então serve só para comparar configurações no mesmo PC.</p><p>A medida com celular pega tudo. Com câmera de 240 FPS, a margem de erro é de uns 4 ms por quadro contado errado.</p>`,
   },
   relatorio: {
-    desc: 'Monte o relatório do seu setup gamer: PC, monitor, periféricos e resultados dos testes em uma imagem para compartilhar.',
-    title: 'Ver configuração do PC e do setup gamer', short: 'Relatório', tag: '', h1: 'Relatório do seu setup',
+    desc: 'Descubra a nota do seu PC de 0 a 10 por processador, placa de vídeo e RAM, e monte uma imagem do setup gamer para compartilhar.',
+    title: 'Nota do PC e relatório do setup gamer', short: 'Relatório', tag: '', h1: 'Relatório do seu setup',
     lead: 'O que dá para descobrir já vem preenchido. Complete o resto, corrija o que quiser e salve a imagem.',
     body: `<section class="stage import"><div><h2>Puxar o PC completo no Windows</h2><p>O navegador não vê o modelo do processador nem o do monitor. Um arquivo do próprio Windows mostra os dois:</p><ol><li>Aperte Windows + R, digite <kbd>dxdiag</kbd> e dê Enter.</li><li>Clique em Salvar Todas as Informações e guarde o arquivo.</li><li>Escolha o arquivo aqui.</li></ol><p>Ele é lido aqui mesmo. O nome do seu PC e os números de identificação são ignorados.</p></div><div><label class="btn" for="dx">Escolher arquivo do dxdiag</label><input id="dx" type="file" accept=".txt,text/plain" class="vh">${status('')}</div></section>
 <form id="form" class="spec" autocomplete="off"></form>
+<section class="grade stage" aria-labelledby="gh"><h2 id="gh">Nota do PC</h2><div class="gradein"><p class="big"><span id="total">--</span> <small>de 10</small></p><div><p id="glabel" class="glabel" aria-live="polite">Calculando.</p><dl class="facts">${out('ggpu', 'Placa de vídeo')}${out('gcpu', 'Processador')}${out('gram', 'Memória RAM')}</dl></div></div>
+<details><summary>Como a nota é calculada</summary><p>A placa de vídeo vale 50%, o processador 35% e a memória 15%. As notas da placa e do processador comparam a mediana de testes reais do <a href="https://opendata.blender.org/">Blender Open Data</a>, que mede força bruta em renderização 3D. A da memória olha só a quantidade.</p><p>Use como referência entre PCs, não como previsão de FPS. Em jogos, algumas placas AMD e processadores X3D rendem mais do que a nota mostra. Mouse, teclado, fone e monitor não entram na conta.</p></details></section>
 <section class="results"><h2>Resultados dos testes</h2><dl id="res" class="facts"></dl><p id="none" class="note">Nenhum teste feito ainda. Os resultados entram aqui sozinhos conforme você testa.</p></section>
 <section><h2>Sua imagem</h2><canvas id="card" class="card" width="1200" height="1200" role="img" aria-label="Prévia do relatório do setup"></canvas><div class="tools"><button id="png" class="btn">Baixar imagem</button><button id="copy">Copiar texto</button><button id="share" hidden>Compartilhar</button><button id="wipe">Apagar tudo</button></div><p id="done" class="status" aria-live="polite"></p></section>`,
   },

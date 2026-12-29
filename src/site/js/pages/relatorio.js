@@ -1,6 +1,7 @@
-import { $, say, store } from '../lib/ui.js';
+import { $, num, say, store } from '../lib/ui.js';
 import { detect } from '../lib/setup.js';
 import { decodeText, parseDxdiag } from '../lib/dxdiag.js';
+import { gradePc } from '../lib/nota.js';
 
 const FIELDS = [['cpu', 'Processador'], ['gpu', 'Placa de vídeo'], ['ram', 'Memória RAM'], ['board', 'Placa-mãe'], ['monitor', 'Monitor'], ['os', 'Sistema'], ['mouse', 'Mouse', 1], ['teclado', 'Teclado', 1], ['fone', 'Fone ou caixa', 1], ['mic', 'Microfone'], ['controle', 'Controle'], ['nick', 'Seu nick']];
 const TESTS = { 'hz-do-monitor': 'Monitor', 'hz-do-mouse': 'Mouse', 'botoes-do-mouse': 'Botões do mouse', 'dpi-do-mouse': 'DPI', 'cliques-por-segundo': 'Cliques', teclado: 'Anti-ghosting', 'hz-do-teclado': 'Hz do teclado', microfone: 'Microfone', controle: 'Controle', reacao: 'Reação', mira: 'Mira', 'input-lag': 'Input lag' };
@@ -33,6 +34,21 @@ $('form').append(...FIELDS.map(([k, label, usb]) => {
 }));
 $('form').addEventListener('submit', (e) => e.preventDefault());
 
+const PART = { gpu: ['placa de vídeo', 'ggpu'], cpu: ['processador', 'gcpu'], ram: ['memória RAM', 'gram'] };
+let tables = null, failed = false, grade = null;
+function rate() {
+  if (failed) { $('glabel').textContent = 'A tabela de desempenho não carregou. Recarregue a página.'; return; }
+  if (!tables) return;
+  grade = gradePc(tables, { cpu: spec.cpu?.v, gpu: spec.gpu?.v, ram: spec.ram?.v });
+  for (const [k, [, id]] of Object.entries(PART)) $(id).textContent = grade.parts[k] === null ? '--' : num(grade.parts[k], 1);
+  $('total').textContent = grade.total === null ? '--' : num(grade.total, 1);
+  const missing = Object.keys(PART).filter((k) => grade.parts[k] === null).map((k) => PART[k][0]);
+  $('glabel').textContent = grade.total !== null
+    ? `${grade.label}. ${grade.parts[grade.weakest] < 8 ? `O que mais segura a nota é ${grade.weakest === 'cpu' ? 'o' : 'a'} ${PART[grade.weakest][0]}.` : 'Nenhuma peça fica para trás.'}`
+    : `Não reconheci: ${missing.join(', ')}. Escolha o arquivo do dxdiag ou digite o modelo, como ${missing[0] === 'processador' ? 'Ryzen 5 5600' : missing[0] === 'memória RAM' ? '16 GB' : 'RTX 3060'}.`;
+}
+fetch('../desempenho.json').then((r) => (r.ok ? r.json() : Promise.reject())).then((t) => { tables = t; }, () => { failed = true; }).then(() => draw());
+
 function commit(k) { $(`n-${k}`).textContent = note(k); store.set('setup', spec); draw(); }
 const note = (k) => { const s = spec[k]?.v ? spec[k].s : ''; return s === 'auto' && NOTE[k] ? NOTE[k] : NOTE[s]; };
 function fill() { for (const [k] of FIELDS) { $(`f-${k}`).value = spec[k]?.v ?? ''; $(`n-${k}`).textContent = note(k); } store.set('setup', spec); draw(); }
@@ -52,6 +68,7 @@ $('none').hidden = tests().length > 0;
 $('res').append(...tests().map(([l, v]) => { const d = document.createElement('div'), t = document.createElement('dt'), x = document.createElement('dd'); t.textContent = l; x.textContent = v; d.append(t, x); return d; }));
 
 function draw() {
+  rate();
   const c = $('card'), g = c.getContext('2d'), F = '"Chakra Petch",sans-serif', a = rows(), b = tests();
   const lines = Math.ceil(b.length / 3), H = 300 + a.length * 66 + (b.length ? 90 + lines * 92 : 0) + 60;
   c.width = 1200; c.height = Math.max(700, H);
@@ -60,7 +77,11 @@ function draw() {
   g.textBaseline = 'alphabetic';
   const cut = (t, w) => { if (g.measureText(t).width <= w) return t; while (t && g.measureText(`${t}…`).width > w) t = t.slice(0, -1); return `${t}…`; };
   g.fillStyle = '#E6FFF5'; g.font = `700 64px ${F}`; g.fillText('hertzou', 196, 119);
-  g.font = `700 44px ${F}`; g.fillText(cut(spec.nick?.v ? `Setup de ${spec.nick.v}` : 'Meu setup', 1060), 70, 212);
+  g.font = `700 44px ${F}`; g.fillText(cut(spec.nick?.v ? `Setup de ${spec.nick.v}` : 'Meu setup', grade?.total != null ? 800 : 1060), 70, 212);
+  if (grade?.total != null) {
+    g.textAlign = 'right'; g.fillStyle = '#5CF2B4'; g.font = `700 130px ${F}`; g.fillText(num(grade.total, 1), 1130, 160);
+    g.fillStyle = '#A9CFC9'; g.font = `400 26px ${F}`; g.fillText('Nota do PC, de 0 a 10', 1130, 212); g.textAlign = 'left';
+  }
   let y = 290;
   for (const [l, v] of a) { g.fillStyle = '#A9CFC9'; g.font = `400 28px ${F}`; g.fillText(l, 70, y); g.fillStyle = '#E6FFF5'; g.font = `700 30px ${F}`; g.fillText(cut(v, 750), 380, y); y += 66; }
   if (b.length) {
@@ -70,7 +91,7 @@ function draw() {
   }
   g.fillStyle = b.length ? '#0C2C33' : '#A9CFC9'; g.font = `400 24px ${F}`; g.fillText('odavyyy.github.io/hertzou', 70, c.height - 32);
 }
-const text = () => [spec.nick?.v ? `Setup de ${spec.nick.v}` : 'Meu setup', ...rows().map(([l, v]) => `${l}: ${v}`), ...(tests().length ? ['', 'Testes:', ...tests().map(([l, v]) => `${l}: ${v}`)] : []), '', 'Feito no Hertzou: https://odavyyy.github.io/hertzou/'].join('\n');
+const text = () => [spec.nick?.v ? `Setup de ${spec.nick.v}` : 'Meu setup', ...(grade?.total != null ? [`Nota do PC: ${num(grade.total, 1)} de 10`] : []), ...rows().map(([l, v]) => `${l}: ${v}`), ...(tests().length ? ['', 'Testes:', ...tests().map(([l, v]) => `${l}: ${v}`)] : []), '', 'Feito no Hertzou: https://odavyyy.github.io/hertzou/'].join('\n');
 const blob = () => new Promise((r) => $('card').toBlob(r, 'image/png'));
 
 $('dx').addEventListener('change', async () => {

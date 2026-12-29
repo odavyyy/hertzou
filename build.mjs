@@ -8,7 +8,7 @@ const logo = `<svg viewBox="0 0 44 34" aria-hidden="true"><path d="${WAVE}"/></s
 
 const layout = ({ slug, title, desc, body, script, root }) => {
   const link = (p, text) => `<a href="${root + (p ? p + '/' : '') || './'}"${p === slug ? ' aria-current="page"' : ''}>${text}</a>`;
-  const nav = `<div>${link('', 'Início')}${link('relatorio', 'Relatório do setup')}</div>${groups.map((g) => `<div role="group" aria-label="${g.name}"><p>${g.name}</p>${g.pages.map((p) => link(p, pages[p].short)).join('')}</div>`).join('')}`;
+  const nav = `<div>${link('', 'Início')}${link('relatorio', 'Nota do PC e relatório')}</div>${groups.map((g) => `<div role="group" aria-label="${g.name}"><p>${g.name}</p>${g.pages.map((p) => link(p, pages[p].short)).join('')}</div>`).join('')}`;
   return `<!doctype html>
 <html lang="pt-BR">
 <head>
