@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { findPart, gradePc, partKey, ramScore } from '../src/site/js/lib/nota.js';
+import { findPart, gradePc, hzScore, partKey, ramScore, readHz, why } from '../src/site/js/lib/nota.js';
 
 const T = JSON.parse(readFileSync(new URL('../src/site/desempenho.json', import.meta.url)));
 test('nomes diferentes da mesma peça batem', () => {
@@ -25,4 +25,21 @@ test('notas respeitam a ordem das peças e o limite de 0 a 10', () => {
 });
 test('notebook híbrido usa a placa mais forte', () => {
   assert.equal(gradePc(T, { gpu: 'Intel UHD Graphics + NVIDIA GeForce RTX 4060 Laptop GPU (8 GB)' }).parts.gpu, gradePc(T, { gpu: 'RTX 4060 Laptop GPU' }).parts.gpu);
+});
+test('lê os Hz como o site salva', () => {
+  assert.equal(readHz('1.000 Hz'), 1000); assert.equal(readHz('240 Hz'), 240);
+  assert.equal(readHz('125 Hz (estimativa)'), 125); assert.equal(readHz('ASUS X, 1920 x 1080 a 165 Hz'), 165);
+  assert.equal(readHz('Teste feito'), null); assert.equal(readHz(undefined), null);
+});
+test('mais Hz nunca dá nota menor', () => {
+  for (const k of ['monitor', 'mouse', 'teclado']) {
+    let last = 0;
+    for (const hz of [30, 60, 75, 125, 144, 165, 240, 500, 1000, 8000]) { const s = hzScore(k, hz); assert.ok(s >= last && s <= 10, k + hz); last = s; }
+    assert.equal(hzScore(k, null), null);
+  }
+});
+test('toda nota tem motivo, sem número quebrado', () => {
+  assert.ok(T.gpu.rtx4060 && T.cpu.ryzen55600);
+  for (const [k, v] of [['gpu', 300], ['gpu', 1900], ['gpu', 9000], ['cpu', 60], ['cpu', 208], ['ram', 8], ['ram', 32], ['monitor', 60], ['monitor', 240], ['mouse', 125], ['mouse', 1000], ['teclado', 125]])
+    for (const s of [3, 6, 9]) assert.doesNotMatch(why(k, v, s, T), /NaN|undefined|Infinity/);
 });

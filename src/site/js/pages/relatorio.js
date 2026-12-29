@@ -1,7 +1,7 @@
 import { $, num, say, store } from '../lib/ui.js';
 import { detect } from '../lib/setup.js';
 import { decodeText, parseDxdiag } from '../lib/dxdiag.js';
-import { gradePc } from '../lib/nota.js';
+import { gradePc, hzScore, readHz, why } from '../lib/nota.js';
 
 const FIELDS = [['cpu', 'Processador'], ['gpu', 'Placa de vídeo'], ['ram', 'Memória RAM'], ['board', 'Placa-mãe'], ['monitor', 'Monitor'], ['os', 'Sistema'], ['mouse', 'Mouse', 1], ['teclado', 'Teclado', 1], ['fone', 'Fone ou caixa', 1], ['mic', 'Microfone'], ['controle', 'Controle'], ['nick', 'Seu nick']];
 const TESTS = { 'hz-do-monitor': 'Monitor', 'hz-do-mouse': 'Mouse', 'botoes-do-mouse': 'Botões do mouse', 'dpi-do-mouse': 'DPI', 'cliques-por-segundo': 'Cliques', teclado: 'Anti-ghosting', 'hz-do-teclado': 'Hz do teclado', microfone: 'Microfone', controle: 'Controle', reacao: 'Reação', mira: 'Mira', 'input-lag': 'Input lag' };
@@ -34,13 +34,42 @@ $('form').append(...FIELDS.map(([k, label, usb]) => {
 }));
 $('form').addEventListener('submit', (e) => e.preventDefault());
 
-const PART = { gpu: ['placa de vídeo', 'ggpu'], cpu: ['processador', 'gcpu'], ram: ['memória RAM', 'gram'] };
+const PART = { gpu: ['placa de vídeo'], cpu: ['processador'], ram: ['memória RAM'] };
+const NAMES = { gpu: 'Placa de vídeo', cpu: 'Processador', ram: 'Memória RAM', monitor: 'Monitor', mouse: 'Mouse', teclado: 'Teclado' };
+let gear = {};
+function gradeGear() {
+  const hz = { monitor: readHz(results['hz-do-monitor']) ?? readHz(spec.monitor?.v), mouse: readHz(results['hz-do-mouse']), teclado: readHz(results['hz-do-teclado']) };
+  gear = Object.fromEntries(Object.entries(hz).map(([k, v]) => [k, { hz: v, score: hzScore(k, v) }]));
+}
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+function explain() {
+  const list = [
+    ...Object.keys(PART).filter((k) => grade?.parts[k] != null).map((k) => ({ k, score: grade.parts[k], text: why(k, grade.raw[k], grade.parts[k], tables) })),
+    ...Object.keys(gear).filter((k) => gear[k].score !== null).map((k) => ({ k, score: gear[k].score, text: why(k, gear[k].hz, gear[k].score) })),
+  ].sort((a, b) => a.score - b.score);
+  const block = (title, items) => {
+    if (!items.length) return [];
+    const ul = el('ul');
+    ul.append(...items.map((x) => { const li = el('li'), d = el('div'); d.append(el('strong', NAMES[x.k]), el('p', x.text)); li.append(el('b', num(x.score, 1), x.score < 5.5 ? 'low' : x.score < 7 ? 'mid' : ''), d); return li; }));
+    return [el('h3', title), ul];
+  };
+  const todo = Object.keys(gear).filter((k) => gear[k].score === null);
+  const out = [...block('O que está pesando', list.filter((x) => x.score < 7)), ...block('O que está bom', list.filter((x) => x.score >= 7))];
+  if (todo.length) {
+    const p = el('p', 'Falta testar: ', 'todo');
+    todo.forEach((k, i) => { const a = el('a', NAMES[k].toLowerCase()); a.href = `../hz-do-${k}/`; if (i) p.append(' e '); p.append(a); });
+    out.push(p);
+  }
+  $('why').replaceChildren(...out);
+}
 let tables = null, failed = false, grade = null;
 function rate() {
+  gradeGear();
+  if (!tables) explain();
   if (failed) { $('glabel').textContent = 'A tabela de desempenho não carregou. Recarregue a página.'; return; }
   if (!tables) return;
   grade = gradePc(tables, { cpu: spec.cpu?.v, gpu: spec.gpu?.v, ram: spec.ram?.v });
-  for (const [k, [, id]] of Object.entries(PART)) $(id).textContent = grade.parts[k] === null ? '--' : num(grade.parts[k], 1);
+  explain();
   $('total').textContent = grade.total === null ? '--' : num(grade.total, 1);
   const missing = Object.keys(PART).filter((k) => grade.parts[k] === null).map((k) => PART[k][0]);
   $('glabel').textContent = grade.total !== null
@@ -63,13 +92,18 @@ function merge(values, source) {
 }
 const rows = () => FIELDS.filter(([k]) => k !== 'nick' && spec[k]?.v?.trim()).map(([k, l]) => [l, spec[k].v.trim()]);
 const tests = () => Object.entries(TESTS).filter(([k]) => results[k]).map(([k, l]) => [l, results[k]]);
+// Na imagem e no texto, os testes de Hz levam a nota junto.
+const graded = () => Object.entries(TESTS).filter(([k]) => results[k]).map(([k, l]) => {
+  const g = gear[k.replace('hz-do-', '')];
+  return k.startsWith('hz-do-') && g?.score != null ? [k === 'hz-do-teclado' ? 'Teclado (estimativa)' : l, `${num(g.hz)} Hz, nota ${num(g.score, 1)}`] : [l, results[k]];
+});
 
 $('none').hidden = tests().length > 0;
 $('res').append(...tests().map(([l, v]) => { const d = document.createElement('div'), t = document.createElement('dt'), x = document.createElement('dd'); t.textContent = l; x.textContent = v; d.append(t, x); return d; }));
 
 function draw() {
   rate();
-  const c = $('card'), g = c.getContext('2d'), F = '"Chakra Petch",sans-serif', a = rows(), b = tests();
+  const c = $('card'), g = c.getContext('2d'), F = '"Chakra Petch",sans-serif', a = rows(), b = graded();
   const lines = Math.ceil(b.length / 3), H = 300 + a.length * 66 + (b.length ? 90 + lines * 92 : 0) + 60;
   c.width = 1200; c.height = Math.max(700, H);
   g.fillStyle = '#0C2C33'; g.fillRect(0, 0, 1200, c.height);
@@ -91,7 +125,7 @@ function draw() {
   }
   g.fillStyle = b.length ? '#0C2C33' : '#A9CFC9'; g.font = `400 24px ${F}`; g.fillText('odavyyy.github.io/hertzou', 70, c.height - 32);
 }
-const text = () => [spec.nick?.v ? `Setup de ${spec.nick.v}` : 'Meu setup', ...(grade?.total != null ? [`Nota do PC: ${num(grade.total, 1)} de 10`] : []), ...rows().map(([l, v]) => `${l}: ${v}`), ...(tests().length ? ['', 'Testes:', ...tests().map(([l, v]) => `${l}: ${v}`)] : []), '', 'Feito no Hertzou: https://odavyyy.github.io/hertzou/'].join('\n');
+const text = () => [spec.nick?.v ? `Setup de ${spec.nick.v}` : 'Meu setup', ...(grade?.total != null ? [`Nota do PC: ${num(grade.total, 1)} de 10`] : []), ...rows().map(([l, v]) => `${l}: ${v}`), ...(tests().length ? ['', 'Testes:', ...graded().map(([l, v]) => `${l}: ${v}`)] : []), '', 'Feito no Hertzou: https://odavyyy.github.io/hertzou/'].join('\n');
 const blob = () => new Promise((r) => $('card').toBlob(r, 'image/png'));
 
 $('dx').addEventListener('change', async () => {
